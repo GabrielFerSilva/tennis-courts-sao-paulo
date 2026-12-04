@@ -1,0 +1,4 @@
+data/
+.env/
+scripts/not_teste.ipynb
+scripts/__pycache__
