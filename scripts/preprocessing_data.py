@@ -8,6 +8,7 @@ import torch
 import tqdm
 import polars as pl
 import numpy as np
+import warnings
 
 from pathlib import Path
 from torch.utils.data import Dataset, DataLoader
@@ -18,8 +19,11 @@ from download_ortofotos import latlon_to_utm
 IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.tif', '.tiff'}
 
 class SatImgset(Dataset):
-    def __init__(self, paths, labels):
-        self.paths, self.labels = paths, labels
+    def __init__(self, paths, labels, transform=None):
+        self.paths = paths
+        self.labels = labels
+        self.transform = transform
+
 
     def __len__(self):
         return len(self.paths)
@@ -27,7 +31,12 @@ class SatImgset(Dataset):
     def __getitem__(self, idx):
         with Image.open(self.paths[idx]) as img:
             arr = np.asarray(img.convert('RGB'), dtype=np.float32) / 255.0
-        return torch.from_numpy(arr).permute(2, 0, 1), self.labels[idx]
+            tensor = torch.from_numpy(arr).permute(2, 0, 1)  # (3, H, W)
+
+        if self.transform is not None:
+            tensor = self.transform(tensor)
+        
+        return (tensor, self.labels[idx])
 
 
 def get_image_labels(dir_data_tiles, dir_courts_json, dir_csv_path):
@@ -117,35 +126,34 @@ def get_image_labels(dir_data_tiles, dir_courts_json, dir_csv_path):
     print(f"Labels salvos em: {labels_path}")
     return labels_path
 
-def create_dataset(dir_courts_json, dir_csv_path):
-    """
-    Build a SatImgset from the tile CSV.
+def load_labels(dir_courts_json, dir_csv_path):
 
-    Each row of the labels CSV is one tile. features are the tile pixels
-    (N, C, H, W), scaled to [0, 1]; labels are 1 if the tile contains a
-    tennis court, else 0.
-    """
-    labels_path = f'{dir_csv_path}_labels'
+    labels_path = Path(f'{dir_csv_path}_labels')
 
     # generate the labels file only if it does not exist yet
-    if not Path(labels_path).exists():
+    if not labels_path.exists():
         get_image_labels(None, dir_courts_json, dir_csv_path)
 
+    base_dir = str(Path(dir_csv_path).parent)
+
     df = pl.read_csv(labels_path)
-    base_dir = Path(dir_csv_path).parent  # 'arquivo' is relative to this folder
+    df = df.with_columns(
+        pl.concat_str(
+            [pl.lit(base_dir), pl.col("arquivo")],
+            separator="/",
+        ).alias("path")
+    )
 
-    images = []
-    for arquivo in tqdm.tqdm(df['arquivo'].to_list(), desc="Loading Images"):
-        with Image.open(base_dir / arquivo) as img:
-            arr = np.asarray(img.convert('RGB'), dtype=np.float32) / 255.0
-        images.append(arr)
+    return df
 
-    features = np.stack(images).transpose(0, 3, 1, 2)  # (N, H, W, C) -> (N, C, H, W)
-    labels = df['label'].to_list()
+def create_dataset(df, transform=None):
+    return SatImgset(df['path'].to_list(),df['label'].to_list(),transform=transform)
 
-    return SatImgset(features=features, labels=labels)
-
-def create_dataloader(dir_courts_json, dir_csv_path, batch_size=32, shuffle=True):
+def create_dataloader(dataset, batch_size=32, shuffle=False, sampler=None, num_workers=0, **kwargs):
     """Return a DataLoader over the dataset built by create_dataset."""
-    dataset = create_dataset(dir_courts_json, dir_csv_path)
-    return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle)
+    if shuffle == True and sampler is not None: #ignore the shuffle
+        warnings.warn('Cannot use shuffle and sampler at the same time when creating the dataset, the shuffle has been ignored.')
+        return DataLoader(dataset, batch_size=batch_size, sampler=sampler, num_workers=num_workers, **kwargs)
+
+    return DataLoader(dataset, batch_size=batch_size, shuffle=shuffle, sampler=sampler, num_workers=num_workers, **kwargs)
+

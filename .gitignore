@@ -2,3 +2,5 @@ data/
 .env/
 scripts/not_teste.ipynb
 scripts/__pycache__
+runs/
+roteiro_quadras_de_tenis.ipynb
