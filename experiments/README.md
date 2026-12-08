@@ -10,7 +10,7 @@ One folder per run, with `config.json` (every argument), `history.csv` (one row 
 | `model_comparison/` | Which architecture and input size? | 4 models x 256/512 px x 3 seeds, same split (São Paulo + Rio blocks). `part11_...` trains on São Paulo and tests on Rio |
 | `rio_to_sp/` | Does a model trained only on Rio work on São Paulo? | ResNet-18, 256 px, 3 seeds. These built the first review plan |
 | `final/` | Final model, and what the São Paulo state cities add | ConvNeXt-Tiny, 512 px: `rj_sp-state_*` (final) and `rj_only_*` (ablation), 3 seeds each |
-| `hp_search/` | Can the final model be beaten: other hyperparameters, or SatlasPretrain aerial weights? | `queue.sh`; SatlasPretrain and three variants finished, none clearly better than the final model; two variants still running |
+| `hp_search/` | Can the final model be beaten: other hyperparameters, or SatlasPretrain aerial weights? | `queue.sh`; No: none of the 5 ConvNeXt variants is clearly better against the review, SatlasPretrain is worse (`review_evaluation.csv`) |
 | `estimator_coverage/` | Does the 95 % interval of the count hold the truth 95 % of the time? | `scripts/simulate_coverage.py`, 500 repetitions per case |
 
 `pipeline_demo/` is the log (`pipeline.log`) and the scored tiles (`sheet.jpg`) of

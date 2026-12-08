@@ -1,0 +1,14 @@
+[08 15:06:06] queue start on GPU 1
+[08 15:06:06] start satlas_swinb_aerial: --model satlas_swinb_aerial --batch-size 8
+[08 15:08:06] start lr_5e-5: --model convnext_tiny --lr 5e-5
+[08 16:23:21] end lr_5e-5 (exit 0, metrics.json: yes)
+[08 16:23:21] start lr_2e-4: --model convnext_tiny --lr 2e-4
+[08 17:55:51] end lr_2e-4 (exit 0, metrics.json: yes)
+[08 17:55:51] start pos_frac_0.5: --model convnext_tiny --pos-frac 0.5
+[08 18:38:18] end satlas_swinb_aerial (exit 0, metrics.json: yes)
+[08 19:20:42] end pos_frac_0.5 (exit 0, metrics.json: yes)
+[08 19:20:42] start weight_decay_0.05: --model convnext_tiny --weight-decay 0.05
+[08 19:55:26] end weight_decay_0.05 (exit 0, metrics.json: yes)
+[08 19:55:26] start no_ignore: --model convnext_tiny --ignore-neg-above 1
+[08 20:30:09] end no_ignore (exit 0, metrics.json: yes)
+[08 20:30:09] queue finished
