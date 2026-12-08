@@ -261,7 +261,7 @@ Of the 648 OSM courts, 75 (12 %) were not confirmed: roofed, demolished or mispl
 
 | Where | What |
 |---|---|
-| [`report.pdf`](report.pdf) | the project report: data, splits, models, the count and its limits |
+| [`report.pdf`](report.pdf) | the project report: data, splits, models, the count and its limits. LaTeX source and figure script in [`docs/report/`](docs/report/) |
 | [`experiments/`](experiments/) | config, metrics, per-epoch history and log of every run; predictions; final checkpoints |
 | [`experiments/pipeline_demo/`](experiments/pipeline_demo/) | log and scored tiles of an end-to-end run |
 | [`docs/figures/`](docs/figures/) | figures and the numbers behind them (CSV) |

@@ -312,8 +312,9 @@ def estimate_curve(out, step=50):
     ci_text = (f"bootstrap 95 % interval {boot[0]:.0f}-{boot[1]:.0f}" if boot
                else f"95 % interval {last['ci_low']:.0f}-{last['ci_high']:.0f}")
     ax.plot(last["reviewed"], last["estimate"], "o", ms=8, color=SERIES[0], mec="white", mew=1.5)
-    ax.annotate(f"{last['estimate']:.0f} courts\n{ci_text}", (last["reviewed"], last["estimate"]), xytext=(-10, 10),
-                textcoords="offset points", ha="right", fontsize=9, color=INK, fontweight="bold")
+    # below and to the left of the last point: above it the label would sit on the curve
+    ax.annotate(f"{last['estimate']:.0f} courts\n{ci_text}", (last["reviewed"], last["estimate"]), xytext=(-10, -20),
+                textcoords="offset points", ha="right", va="top", fontsize=9, color=INK, fontweight="bold")
     ax.set_xlabel("tiles reviewed, in the order of the plan")
     ax.set_ylabel("outdoor tennis courts")
     titles(fig, "Estimate of the tennis courts visible in the city of São Paulo, as the review advances",

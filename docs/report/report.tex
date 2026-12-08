@@ -1,0 +1,733 @@
+% Project report. To rebuild report.pdf at the repository root (Tectonic, or any LaTeX
+% distribution with pdflatex, xelatex or lualatex):
+%   .env/bin/python docs/report/make_figures.py      # figures/*.pdf, from the saved results
+%   cd docs/report && tectonic -o ../.. report.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+\fi
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\setlist{itemsep=3pt,topsep=4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.15}
+
+\title{Counting the outdoor tennis courts of São Paulo\\from aerial imagery}
+\author{Gabriel Silva}
+\date{8 December 2026}
+
+\begin{document}
+\maketitle
+
+% ---------------------------------------------------------------------------------------------
+\section{Summary}
+
+The city of São Paulo has about \textbf{1,420 outdoor tennis courts} (95\% interval 1,341 to
+1,507), counting the courts that can be seen from above in the 2023/2024 aerial orthophotos.
+The model I trained finds \textbf{1,031} of them on its own. OpenStreetMap (OSM), the most
+complete open map, lists 648. Table~\ref{tab:answer} sets the three numbers side by side.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The number of outdoor tennis courts in São Paulo.}
+  \label{tab:answer}
+  \begin{tabularx}{0.9\textwidth}{Yr}
+    \toprule
+    & Courts \\
+    \midrule
+    Mapped in OpenStreetMap & 648 \\
+    Found by my model on its own: courts inside the 537 tiles it flags & 1,031 \\
+    Estimated total: the model plus my review of a sample of the other tiles & 1,420 \\
+    \quad 95\% interval of the total & 1,341--1,507 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The model does not count courts. It decides, for each tile of $256 \times 256$~m, whether the
+tile contains a court. At its decision threshold it flags 537 of the city's 24,071 tiles, and my
+review found 1,031 courts inside them, 73\% of the total (Section~\ref{sec:model-alone}). The
+other 27\% are in tiles the model scored lower. I counted those on a random sample of tiles and
+scaled the sample up to the whole city.
+
+The work had three parts:
+\begin{enumerate}
+  \item \emph{A tile classifier.} I cut the city into 24,071 tiles of $256 \times 256$~m
+  ($1024 \times 1024$ pixels at 25~cm) and trained a neural network to give each tile the
+  probability that it contains a tennis court, with labels taken from OSM. At first I trained
+  only on Rio de Janeiro, because I thought one large city with many mapped courts would be
+  enough. The results on São Paulo were poor. So I added cities from the state of São Paulo,
+  which look more like the capital and come from the same state aerial survey: Vinhedo and
+  Valinhos went into the training set and São José do Rio Preto became the validation set. At
+  the same time I moved to a larger network at twice the resolution, and that turned out to be
+  the bigger gain (Section~\ref{sec:results}). The final model is an \emph{ensemble} of three
+  ConvNeXt-Tiny networks. They are the same network trained three times on the same data with
+  different random seeds, and a tile's score is the mean of their three probabilities. No São
+  Paulo tile was used for training or validation.
+  \item \emph{A review by hand.} I reviewed 3,076 tiles myself in about three hours, using a
+  small web tool, and clicked the centre of every court. The tiles were all 1,076 that the model
+  ranked highest or that hold an OSM court, plus a random sample of the others. A screen
+  recording I made during the review is in the repository (\path{docs/review_demo.mp4}).
+  \item \emph{An estimate.} A stratified estimator turns my clicks into a total for the city,
+  with a bootstrap 95\% interval. The model only decides where to look, so its mistakes widen
+  the interval but do not bias the count.
+\end{enumerate}
+
+I classified tiles instead of detecting each court with a bounding box. A detector seems the
+natural tool for counting, but here it was the worse choice, for three reasons
+(Section~\ref{sec:detector}). First, OSM gives the position of each court, not its outline, so
+there were no boxes to train a detector on. Second, OSM misses more than half of the courts. A
+detector is penalised for every real court it finds that OSM lacks, while a tile classifier only
+needs one mapped court for the tile to count as positive. Third, even a perfect detector could
+not give an unbiased count on its own. It would still need the sample review, where locating a
+court costs only a click.
+
+\paragraph{How the work was done.} I wrote some of the functions myself, but I did most of the
+work with Claude Code, Anthropic's AI coding assistant. Working from my instructions, it wrote
+most of the code, ran the experiments on the training machine and drafted this report. The
+review of the 3,076 tiles is my own. The code, the three trained networks, my review answers
+and the logs of every experiment are in the repository, whose README lists the commands that
+reproduce each number.
+
+% ---------------------------------------------------------------------------------------------
+\section{Data}
+
+All imagery is on one grid: UTM zone 23S (EPSG:31983), in tiles of $1024 \times 1024$ pixels at
+25~cm per pixel, which is $256 \times 256$~m on the ground. Tiles of different cities line up
+exactly, which keeps the buffers between cities and the removal of duplicate tiles simple. The
+script \path{scripts/download_ortofotos.py} plans the tiles that cover each municipality,
+using the IBGE boundaries. It then downloads them, resumes after interruptions and writes an
+index of the tiles. Table~\ref{tab:cities} lists the cities used.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Imagery and OSM labels of each city. São Paulo and the other cities of the state use
+  the IGC-SP orthophotos of 2023--2024, served by the DataGEO map service; Rio uses the IPP true
+  orthophoto mosaic of 2024. The tile counts are those of the whole municipality, before the
+  buffers of Section~\ref{sec:split}.}
+  \label{tab:cities}
+  \begin{tabularx}{\textwidth}{lYlrrl}
+    \toprule
+    City & Source & Resolution & Tiles & With OSM court & Role \\
+    \midrule
+    São Paulo & IGC-SP 2023--2024 & 25 cm & 24,071 & 316 & test, count \\
+    Rio de Janeiro & IPP 2024 & 15 cm $\to$ 25 cm & 19,128 & 211 & training \\
+    Vinhedo & IGC-SP 2023--2024 & 25 cm & 1,359 & 32 & training \\
+    Valinhos & IGC-SP 2023--2024 & 25 cm & 2,465 & 23 & training \\
+    S.\ J.\ do Rio Preto & IGC-SP 2023--2024 & 25 cm & 6,937 & 59 & validation \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+I also downloaded Sorocaba and Jundiaí (7,224 and 6,911 tiles), but their download finished only
+after the final models had been trained (Section~\ref{sec:split}), and I did not retrain with
+them before the deadline. My MacBook does not have the disk space for all the imagery, so it is
+kept on the machine I trained on. The imagery of the five cities used takes 13~GB and is not in
+the repository, but the tile lists, indexes, city limits and OSM files that define it are.
+The state map service returns errors above eight parallel connections, so I downloaded with at
+most eight, and a city the size of São Paulo took about ten hours. For Rio, the city also
+publishes a 2025 mosaic, but it is 56~cm and blurry, so I used the 2024 one. The São Paulo
+imagery is not a true orthophoto: tall buildings lean and can hide what is behind them, and
+flight blocks differ in colour. Checked against the centres of OSM courts, the georeferencing
+is accurate to about 1~m.
+
+The labels come from OSM. For each city an Overpass query (\verb|nwr["sport"~"tennis"]|, with
+the centre of each way or relation) is saved as \path{data/<city>_tennis_courts.json}. I kept
+only elements tagged exactly \texttt{sport=tennis}: 648 in São Paulo and 449 in Rio. Beach
+tennis, table tennis and multi-sport tags such as \texttt{soccer;tennis} were left out.
+
+% ---------------------------------------------------------------------------------------------
+\section{Preprocessing}
+\label{sec:preprocessing}
+
+My main idea was to treat the problem as image classification. The aerial imagery comes as a
+large number of images. I cut it into tiles of the same size and gave each tile a label: 1 if
+it contains an outdoor (uncovered) tennis court, 0 if not. The label is one-hot encoded over
+the two classes, \emph{no court} and \emph{court}, and the network has one output for each.
+
+In practice the labels come from OSM. A tile gets label 1 when the centre of at least one OSM
+tennis court falls inside it. OSM does not say whether a court is roofed, so a few positives
+are covered courts; only the review (Section~\ref{sec:count}) was restricted to courts visible
+from above. This gives 316 positive tiles of 24,071 in São Paulo (1.3\%) and 211 of 19,128 in
+Rio (1.1\%).
+
+Two properties of these labels shaped the training. First, the classes are very unbalanced.
+About 99\% of the tiles are negative, so a model that always answers ``no court'' is 99\%
+accurate. I never used accuracy. I compared models by average precision (AP, the area under
+the precision--recall curve), and also report precision, recall and F1 at a threshold. Second,
+the labels are noisy. OSM is incomplete, so some tiles labelled 0 contain courts nobody mapped,
+and precision measured against OSM understates the model. The review later measured by how
+much (Section~\ref{sec:results}).
+
+For the final model each tile is resized from 1024 to 512 pixels, or 50~cm per pixel. I also
+tried 256 pixels, which was worse for every architecture (Table~\ref{tab:architectures}). Pixel
+values are normalised with the ImageNet mean and standard deviation, to match the pretrained
+weights.
+
+Last comes data augmentation. Tiles with a court are rare: 265 of the 22,856 training tiles. To
+make the most of them, the sampler draws them far more often than their share, a quarter of
+each batch (Section~\ref{sec:model}), so each court tile is seen about four times per epoch. To
+keep these repeats from being identical, every training tile is augmented each time it is
+drawn. It gets a random rotation by a multiple of $90^\circ$, a random mirror, and a change of
+up to $\pm 15\%$ in brightness and contrast, since flight blocks and cities differ in tone.
+Seen from above, a rotated or mirrored court is still a court. The model therefore gets used to
+courts in every orientation and lighting, instead of memorising a few particular images.
+Augmentation is applied only in training. Validation and test tiles are used as they are.
+
+% ---------------------------------------------------------------------------------------------
+\section{Train, validation and test split}
+\label{sec:split}
+
+Neighbouring tiles are not independent. The same club, condominium or flight block often covers
+several adjacent tiles, so a random split by tile would overstate performance, and all my
+splits are spatial. For the final model I split by whole cities. This is much easier to control
+than dividing each city into parts for training, validation and test. No tile, club or flight
+block can end up on two sides, and the city being counted has no influence on training.
+\path{scripts/train.py} implements the three designs in Table~\ref{tab:splits}, which I used
+in this order.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{The three split designs, in the order they were used.}
+  \label{tab:splits}
+  \begin{tabularx}{\textwidth}{lYYY}
+    \toprule
+    & Mixed blocks & Rio $\to$ SP & Final, by city \\
+    \midrule
+    Training & SP + Rio blocks & Rio blocks & Rio, Vinhedo, Valinhos \\
+    Validation & SP + Rio blocks & Rio blocks & S.\ J.\ do Rio Preto \\
+    Test & SP + Rio blocks & all of SP & all of SP \\
+    \addlinespace
+    Used for & choosing the architecture, input size and noise cut-off & first test on a city never seen & the model that ranks the tiles for the count \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+In the block designs, tiles are grouped into blocks of $2{,}048 \times 2{,}048$~m ($8 \times 8$
+tiles), and whole blocks go to one side. The assignment is stratified so that each side gets
+its share of court tiles. In the final design São Paulo is kept out of training in three ways:
+\begin{itemize}
+  \item Validation is a whole city and the test set is all of São Paulo, so the checkpoint and
+  the decision threshold are both chosen without São Paulo.
+  \item Training and validation tiles within 2,048~m of São Paulo are left out. So are training
+  tiles within 2,048~m of the validation city.
+  \item A tile shared by two neighbouring municipalities is kept only once, with priority
+  test $>$ validation $>$ training. There were 96 such tiles.
+\end{itemize}
+The final split has 22,856 training tiles (265 with a court), 6,937 validation tiles (59) and
+24,071 test tiles (316).
+
+I had planned to validate on Sorocaba and Jundiaí. São José do Rio Preto replaced them because
+its imagery was ready first. One caveat: the architecture and the noise cut-off were chosen on
+the mixed split, which contained São Paulo blocks. The final networks were then trained from
+scratch without any São Paulo tile. In any case, the count does not depend on the model being
+right.
+
+% ---------------------------------------------------------------------------------------------
+\section{Model and training}
+\label{sec:model}
+
+\subsection{Models considered}
+
+I compared four architectures pretrained on ImageNet: ResNet-18 and ResNet-50~\cite{resnet},
+MobileNetV3-Large~\cite{mobilenetv3} and ConvNeXt-Tiny~\cite{convnext}. Each was tried at two
+input sizes, with three seeds each, on the mixed split. Each network's last layer was replaced
+by a two-output layer (no court, court). ConvNeXt-Tiny at 512 pixels had the best validation
+AP and was chosen (Table~\ref{tab:architectures}). On the test blocks it ties with
+MobileNetV3-Large. The 512-pixel input helps every architecture. Later I also tried a
+Swin-V2-B~\cite{swinv2} pretrained on aerial imagery (SatlasPretrain~\cite{satlas}). It did
+worse, as described in Section~\ref{sec:search} and Appendix~\ref{app:satlas}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Architecture comparison on the mixed split, mean AP of three seeds against OSM. The
+  split and labels differ from those of Table~\ref{tab:results}, so the two tables are not
+  comparable.}
+  \label{tab:architectures}
+  \begin{tabular}{lcc}
+    \toprule
+    Model & Validation AP, 256 / 512 px & Test AP, 256 / 512 px \\
+    \midrule
+    ConvNeXt-Tiny & 0.52 / \textbf{0.57} & 0.49 / 0.48 \\
+    MobileNetV3-Large & 0.44 / 0.53 & 0.32 / 0.49 \\
+    ResNet-50 & 0.43 / 0.50 & 0.34 / 0.43 \\
+    ResNet-18 & 0.40 / 0.50 & 0.28 / 0.44 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Training}
+
+Table~\ref{tab:settings} lists the settings of the final model.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Training settings of each network of the final model.}
+  \label{tab:settings}
+  \begin{tabularx}{\textwidth}{lY}
+    \toprule
+    Setting & Value \\
+    \midrule
+    Network & ConvNeXt-Tiny (28.6 million parameters), ImageNet weights, every layer trained \\
+    Input & $512 \times 512$ RGB (50 cm per pixel), ImageNet normalisation, augmentation of Section~\ref{sec:preprocessing} \\
+    Loss & cross-entropy over the two classes \\
+    Optimiser & AdamW, learning rate $10^{-4}$, weight decay $10^{-4}$, cosine schedule over at most 15 epochs \\
+    Batches & 16 tiles; 4,000 tiles drawn per epoch with replacement, about 25\% of them with a court \\
+    Label-noise rule & after 2 warm-up epochs, a negative scored above 0.99 is left out of the loss \\
+    Stopping & after 4 epochs without a better validation AP; the epoch with the best validation AP is kept \\
+    Threshold & the one with the best F1 on the validation city \\
+    Hardware & NVIDIA V100 32 GB, two runs at a time; 71 to 84 minutes per run \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The label-noise rule deals with courts missing from OSM in the training cities. After two
+warm-up epochs, a tile labelled 0 that the network scores above 0.99 is probably an unmapped
+court. It is left out of the loss for that batch, instead of teaching the network that a court
+is not a court. A cut-off of 0.99 beat 0.90 on validation, within the spread of the seeds. I
+kept the rule after doing the review. The review labels only São Paulo, the test city, and it
+was done after training, so the training labels are still the ones from OSM, unmapped courts
+included. Without the rule, those courts would be taught as negatives. In the search of
+Section~\ref{sec:search}, a network trained without the rule did about as well (AP 0.71 against
+my review, against 0.70 for the same seed with the rule). The rule is therefore a safeguard
+rather than a measured gain.
+
+\subsection{The ensemble}
+
+The final model is an ensemble of three ConvNeXt-Tiny networks trained with the settings above
+on the same data. They differ only in the random seed, which changes the initial weights of the
+new output layer, the order of the batches and the augmentations. Each network gives a tile
+the probability that it contains a court (the softmax of its two outputs), and the ensemble's
+score is the mean of the three probabilities. Its decision threshold, 0.439, is the one with
+the best F1 on the validation city, computed on the averaged probabilities. The same score also
+ranks the São Paulo tiles for the review (Section~\ref{sec:count}). On validation the ensemble
+is no better than its members (AP 0.788, against 0.787 to 0.798). On São Paulo it is slightly
+better than each of them: AP 0.72 against my review, against 0.67 to 0.70 for the single
+networks (Section~\ref{sec:results}). Appendix~\ref{app:satlas} describes the run with
+SatlasPretrain weights and the settings I used for it.
+
+% ---------------------------------------------------------------------------------------------
+\section{Counting the courts in São Paulo}
+\label{sec:count}
+
+I counted the courts myself, and the model only chose where I looked. The method is a stratified
+sample~\cite{cochran}. The model ranks the tiles, I mark every court on a sample of them chosen
+in advance, and an estimator scales my marks up to the whole city. A better model narrows the
+interval for the same effort, but a worse one cannot bias the estimate. The tool is
+\path{scripts/review_courts.py}.
+
+\subsection{The sample}
+
+I fixed the plan before reviewing any tile, using only the ensemble's scores and OSM
+(Table~\ref{tab:strata}, Figure~\ref{fig:plan}). An earlier plan, built from the first
+ResNet-18 networks, was replaced at that point, before any review.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Strata of the review. Every census tile was reviewed; each band is a random sample.}
+  \label{tab:strata}
+  \small
+  \begin{tabular}{llrrr}
+    \toprule
+    Stratum & Tiles, by the model's rank & Tiles & Reviewed & Share \\
+    \midrule
+    Census & top 1,000, plus every tile with an OSM court & 1,076 & 1,076 & 100\% \\
+    Band 1 & the next ones, to rank 3,000 & 1,968 & 600 & 30\% \\
+    Band 2 & to rank 8,000 & 4,965 & 600 & 12\% \\
+    Band 3 & to the end & 16,062 & 800 & 5\% \\
+    \midrule
+    Total & & 24,071 & 3,076 & 13\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{review_plan.pdf}
+  \caption{The review plan. Tiles are ordered by the ensemble's score (log scale). The curve is
+  the share of the 316 tiles with an OSM court found down to each rank, and the dashed line is
+  what a random order would give. The census covers the top 1,000 tiles and the 76 OSM tiles
+  ranked below them.}
+  \label{fig:plan}
+\end{figure}
+
+\subsection{The review}
+
+I reviewed the tiles on a local web page made for this. It shows each tile in a yellow frame
+with 32~m of the neighbouring tiles around it, draws the city limit on border tiles, and shows
+the OSM courts as orange crosses for me to confirm or reject. I clicked the centre of every
+tennis court whose centre was inside the tile and inside the city. Beach tennis, padel and
+multi-sport courts without tennis lines did not count. Neither did roofed courts, which cannot
+be seen. When I was not sure that a court was a tennis court, I left it unmarked
+(Section~\ref{sec:limitations}). Tiles of all strata came interleaved, so the estimate would
+have been valid wherever I stopped. The repository has an 80-second screen recording I made
+during the review (\path{docs/review_demo.mp4}).
+
+I reviewed all 3,076 tiles on 8 December 2026, from 09:56 to 12:59, and marked 1,279 courts.
+Two fixed rules, applied by code to my marks, left out 28 of them. My raw answers are kept as
+given, and the marks left out are listed in \path{review/marks_left_out.csv}. The first
+rule handles courts on the edge of two tiles, which I sometimes clicked in both. Marks closer
+than 10~m are one court (courts side by side are at least 14~m apart), counted in the tile that
+holds the midpoint. This removed 21 marks, and I checked all 21 pairs by eye. The second rule
+removed 7 marks of courts 6 to 139~m beyond the city limit, on border tiles. That leaves 1,251
+courts.
+
+\subsection{The estimate}
+
+Let stratum $h$ have $N_h$ tiles, of which the set $s_h$ of $n_h$ tiles was reviewed, and let
+$y_i$ be the number of courts I marked in tile $i$. The estimated total is
+\[
+  \hat{T} = \sum_h \frac{N_h}{n_h} \sum_{i \in s_h} y_i .
+\]
+The census has $n_h = N_h$ and is counted exactly. I also computed the difference estimator.
+It adds to the $X = 648$ OSM courts the estimated number of courts that OSM misses:
+\[
+  \hat{T}_{\text{diff}} = X + \sum_h \frac{N_h}{n_h} \sum_{i \in s_h} (y_i - x_i),
+\]
+where $x_i$ is the number of OSM courts in tile $i$. Here the two estimators coincide, because every tile
+with an OSM court is in the census and the bands hold no OSM court. Table~\ref{tab:estimate}
+gives each stratum's part.
+
+\begin{table}[htbp]
+  \centering
+  \caption{The estimate by stratum.}
+  \label{tab:estimate}
+  \begin{tabular}{lrrr}
+    \toprule
+    Stratum & Courts marked & Each reviewed tile stands for & Estimated courts \\
+    \midrule
+    Census & 1,206 & 1 tile & 1,206 \\
+    Band 1 & 34 & 3.3 tiles & 112 \\
+    Band 2 & 10 & 8.3 tiles & 83 \\
+    Band 3 & 1 & 20.1 tiles & 20 \\
+    \midrule
+    Total & 1,251 & & \textbf{1,420} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The 95\% interval, 1,341 to 1,507, is a stratified bootstrap~\cite{efron}. In each of 2,000
+repetitions, the reviewed tiles of each band are resampled with replacement and the total is
+computed again. The census is not resampled, because it was reviewed in full. The normal
+approximation, with the usual variance of a stratified sample, gives 1,344 to 1,497. Had I kept
+every mark as given, the estimate would be 1,460, because each of the three repeated marks in
+the bands counted for 3.3 or 8.3 courts.
+
+Of the 648 courts in OSM, 75 (12\%) could not be confirmed: they were roofed, demolished or
+misplaced. The census holds 85\% of the estimate in 4\% of the city's tiles.
+Figure~\ref{fig:estimate} shows the estimate as the review advanced.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{estimate.pdf}
+  \caption{The estimate as the review advanced, in the order of the plan, with its normal 95\%
+  interval. The dashed line is the number of courts in OSM.}
+  \label{fig:estimate}
+\end{figure}
+
+I tested the estimator by simulation on the real plan. The simulated true counts followed three
+assumptions about the courts OSM misses, with 500 repetitions per case
+(\path{scripts/simulate_coverage.py}). The estimate showed no bias. The bootstrap interval
+held the true count 87\% to 94\% of the time and the normal interval 80\% to 91\%, so both are
+somewhat narrow. In the low bands courts are rare and come in clusters.
+
+% ---------------------------------------------------------------------------------------------
+\section{Results of the models}
+\label{sec:results}
+
+I measured each model on all of São Paulo, a city none of them saw, in two ways: against OSM on
+all 24,071 tiles, and against my review. The review covers a stratified sample, so each
+reviewed tile is weighted by the number of tiles it stands for in its stratum, which makes the
+numbers hold for the whole city (\path{scripts/review_labels.py}). Table~\ref{tab:results}
+shows the three ensembles I trained. All of them average three seeds and use the best-F1
+threshold of the averaged probabilities on validation.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Models on São Paulo. AP against my review is weighted by stratum, with its bootstrap
+  95\% interval. Precision (P) and recall (R) are per tile at the validation threshold. Against
+  the review, a tile counts as positive if it holds any court, including one just beyond the
+  city limit. The ConvNeXt-Tiny models see tiles of 512 px.}
+  \label{tab:results}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabularx}{\textwidth}{Yccccc}
+    \toprule
+    & & \multicolumn{2}{c}{Against my review} & \multicolumn{2}{c}{Against OSM} \\
+    \cmidrule(lr){3-4} \cmidrule(lr){5-6}
+    Model (ensemble of 3 seeds) & Val.\ AP & AP (95\% interval) & P / R & AP & P / R \\
+    \midrule
+    \textbf{Final}: ConvNeXt-Tiny, Rio + Vinhedo + Valinhos & 0.79 & \textbf{0.72} (0.67--0.77) & 0.83 / 0.58 & 0.47 & 0.38 / 0.65 \\
+    \quad the same networks, one at a time & 0.79--0.80 & 0.67--0.70 & & 0.44--0.46 & \\
+    ConvNeXt-Tiny, Rio only & 0.78 & 0.71 (0.66--0.75) & 0.89 / 0.50 & 0.43 & 0.42 / 0.58 \\
+    ResNet-18, 256 px, Rio only (first attempt) & -- & 0.24 (0.23--0.25) & 0.35 / 0.16 & 0.20 & 0.24 / 0.26 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Three things stand out. First, OSM understates the model. Against my review the final
+ensemble's precision at its threshold is 0.83, against 0.38 when measured with OSM, because
+most of its apparent false positives are courts missing from OSM.
+
+Second, the large gain came from the model, not from the new data. Going from ResNet-18 at 256
+pixels to ConvNeXt-Tiny at 512 pixels, both trained on Rio only, tripled the AP against my
+review (0.24 to 0.71). Adding Vinhedo and Valinhos then improved every seed on the validation
+city (0.79 to 0.80, against 0.71 to 0.77) and the AP against OSM (0.47 against 0.43). Against
+my review, however, the gain is within the noise: 0.72 against 0.71, with a 95\% interval for
+the difference of $-0.08$ to $+0.06$. Figure~\ref{fig:transfer} shows the same comparison
+against OSM.
+
+Third, the ensemble is a little better than each of its members on São Paulo (0.72 against
+0.67 to 0.70), though not on validation.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{sp_transfer.pdf}
+  \caption{Precision--recall on all of São Paulo against OSM labels, for models that never saw
+  the city. Thin lines are single seeds and thick lines the ensemble of three. OSM misses many
+  courts, so these precisions are lower bounds.}
+  \label{fig:transfer}
+\end{figure}
+
+\subsection{What the model finds on its own}
+\label{sec:model-alone}
+
+The model classifies tiles and does not count courts. At its threshold the ensemble flags 537
+of the 24,071 tiles (2.2\%). All of them are in the census, so I reviewed every one. Of these,
+445 contain a court: 440 inside the city, plus 5 that hold only courts just beyond its limit.
+Together they hold \textbf{1,031 courts} inside the city, 73\% of the estimated total. The
+flagged tiles are only 58\% of the tiles with a court, but they hold 73\% of the courts,
+because the model is most confident on clubs with many courts. Table~\ref{tab:split-total}
+splits the estimate by how each court was found.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Where the 1,420 courts are, by how they were found.}
+  \label{tab:split-total}
+  \begin{tabularx}{\textwidth}{Yrrl}
+    \toprule
+    Part of the city & Tiles & Courts & Counted \\
+    \midrule
+    Flagged by the model (score $\geq 0.439$) & 537 & \textbf{1,031} & all reviewed \\
+    Other census tiles: ranked 538 to 1,000, or with an OSM court & 539 & 175 & all reviewed \\
+    Bands 1 to 3: the rest of the city & 22,995 & 214 & estimated from 2,000 reviewed \\
+    \midrule
+    Total & 24,071 & 1,420 & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+For the count, the ranking matters more than the threshold. The 1,000 tiles the model ranks
+highest (4\% of the city) hold 1,157 courts, 81\% of the total, and the top 3,000 hold about
+91\%. Used alone, the model would have missed about a quarter of the courts. As a guide for the
+review, it let me count the whole city by looking at 13\% of its tiles.
+
+\subsection{Can the final model be beaten?}
+\label{sec:search}
+
+After the count, I trained five variants of the final model, each changing one setting. I also
+trained one network pretrained on aerial imagery (Appendix~\ref{app:satlas}). All of them used
+the final split and seed 0. Table~\ref{tab:search} compares them with seed 0 of the final model,
+which is the fair single-network reference, and with the ensemble.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Variants of the final model, one seed each. The last column is the bootstrap 95\%
+  interval of the difference in AP against my review between the variant and the final
+  ensemble.}
+  \label{tab:search}
+  \small
+  \begin{tabular}{lccc}
+    \toprule
+    Run (seed 0) & Validation AP & AP, review & Difference vs.\ ensemble \\
+    \midrule
+    Final settings & 0.787 & 0.700 (0.66--0.74) & $-0.08$ to $+0.05$ \\
+    Learning rate $2 \times 10^{-4}$ & 0.794 & 0.731 (0.70--0.77) & $-0.04$ to $+0.08$ \\
+    Weight decay 0.05 & 0.798 & 0.718 (0.67--0.75) & $-0.06$ to $+0.06$ \\
+    No label-noise rule & 0.795 & 0.706 (0.66--0.75) & $-0.08$ to $+0.06$ \\
+    Half of each batch with a court & 0.820 & 0.693 (0.65--0.74) & $-0.09$ to $+0.04$ \\
+    Learning rate $5 \times 10^{-5}$ & 0.795 & 0.687 (0.64--0.73) & $-0.09$ to $+0.04$ \\
+    SatlasPretrain Swin-V2-B & 0.763 & 0.573 (0.54--0.61) & $-0.20$ to $-0.08$ \\
+    \midrule
+    Final ensemble (3 seeds) & 0.788 & 0.715 (0.67--0.77) & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+None of the variants is clearly better than the final model against my review. Every interval of
+the difference includes zero, except SatlasPretrain's, which is clearly worse. The best
+validation AP (0.82, with half of each batch holding a court) did not carry over to São Paulo.
+That is no surprise with only 59 positive tiles in the validation city. I kept the final model.
+
+\subsection{Why a tile classifier and not a detector}
+\label{sec:detector}
+
+A detector, which draws a box around each court, may look like the natural tool for counting. I
+chose a tile classifier for three reasons.
+
+First, there were no labels to train a detector. A detector needs a box or an outline for every
+court, and OSM gives positions. The download asks for the centre of each element (\verb|out center|
+in the Overpass query). In OSM a court is sometimes a polygon and sometimes only a point, and
+some whole clubs are mapped as a single polygon. Reliable boxes would have meant drawing them by
+hand on thousands of training courts.
+
+Second, missing labels hurt a detector more than a classifier. OSM has 648 of the roughly 1,420
+courts in São Paulo, and 75 of those could not be confirmed. In a detector, every real court
+without a label becomes an example of ``this is not a court'' in the middle of an image, and the
+model is penalised for being right. In a tile classifier the damage is smaller. One mapped court
+is enough for the whole tile to be positive, and the label-noise rule (Section~\ref{sec:model})
+leaves out the negatives that the model is almost sure contain a court.
+
+Third, even a perfect detector would not give the number on its own. It would still make
+mistakes on courts partly hidden by trees or by leaning buildings, on multi-sport courts and on
+courts cut by the edge of a tile, so its count would carry an unknown bias. An unbiased number
+with an interval would still need the sample review. What a detector adds is the position of
+each court, and in the review that costs one click per court, so the three hours of review would
+hardly have been shorter.
+
+What a detector would really have brought is a faster review, confirming boxes instead of
+clicking, and perhaps a model that counts on its own. That matters more if the process is
+repeated in other cities. The review has now produced the labels that were missing: 1,251 court
+positions in São Paulo, each checked by a person. Tennis courts have a standard size
+($23.77 \times 10.97$~m), so each position gives an approximate box. A detector trained on these
+boxes could count courts in other cities, and its count could be checked there with a sample
+review in the same way.
+
+% ---------------------------------------------------------------------------------------------
+\section{Limitations}
+\label{sec:limitations}
+
+The main limitation is that one person, me, reviewed every tile, once.
+\begin{itemize}
+  \item The count covers the courts visible from above in imagery flown in 2023 and 2024. Roofed
+  courts are not counted, which matches ``outdoor''. Courts under trees or hidden by leaning
+  buildings are missed, and courts built or demolished since then are not reflected.
+  \item There was one reviewer and no second opinion, and beach tennis, padel and multi-sport
+  courts can look like tennis courts. When in doubt I did not mark a court: I marked only courts
+  I was sure were tennis courts, with their characteristic shape and lines. The count is
+  therefore conservative, and if it is wrong it is more likely too low than too high. A second,
+  blind review of a sample of tiles would measure how many courts I missed.
+  \item I saw the stratum of each tile and the running estimate on the review page. Empty tiles of
+  the two lowest bands took me a median of 1 second, against 2 seconds in the census and band 1.
+  That may only mean emptier images, but a court missed in band 3 is worth 20 in the total.
+  \item The interval is somewhat narrow. In simulations it held the true count 87\% to 94\% of the
+  time instead of 95\%.
+  \item The architecture and the noise cut-off were chosen on a split with São Paulo blocks, and
+  the final networks were retrained without them. Retraining on a GPU does not give identical
+  weights, so the review plan is reproduced from the saved predictions, not from a new training
+  run.
+  \item The imagery comes from public map services, which may change.
+\end{itemize}
+
+% ---------------------------------------------------------------------------------------------
+\section{What I would do differently}
+
+Looking back, these are the changes I would make, starting with the ones that matter most.
+\begin{enumerate}
+  \item \emph{Get reliable labels from the start.} OSM ended up hurting more than it helped. It
+  misses many obvious outdoor courts, so the networks were trained to call some real courts
+  negatives and were judged against a wrong answer key. I would first find out where the courts
+  really are in part of São Paulo and of the training cities, for example by reviewing a sample of
+  tiles by hand as I did at the end. Only then would I train and select models.
+  \item \emph{Use more Brazilian cities, and review part of them.} More cities would give more
+  court tiles in more kinds of settings. Reviewing part of them would give clean labels for
+  training and validation. I would not use cities outside Brazil, whose buildings, vegetation and
+  imagery would differ too much from São Paulo's.
+  \item \emph{Look harder for a simpler model made for aerial or satellite imagery.} The aerial
+  model I tried (Appendix~\ref{app:satlas}) is three times the size of ConvNeXt-Tiny and did worse
+  with the same settings. A smaller network pretrained on remote-sensing imagery would be closer
+  to what worked.
+  \item \emph{Search the ConvNeXt-Tiny hyperparameters more widely, with several seeds per
+  setting.} With one seed per setting, none of the five changes I tried could be told apart from
+  the final model.
+\end{enumerate}
+
+% ---------------------------------------------------------------------------------------------
+\appendix
+\section{The SatlasPretrain model}
+\label{app:satlas}
+
+All the models above start from ImageNet weights, which were learned from ordinary photographs.
+SatlasPretrain~\cite{satlas}, from the Allen Institute for AI, publishes networks pretrained on
+large collections of satellite and aerial images. I tried one of them in place of ConvNeXt-Tiny:
+the aerial, single-image Swin-V2-B backbone (file \texttt{aerial\_swinb\_si.pth} of
+\texttt{allenai/satlas-pretrain} on Hugging Face). It was pretrained on RGB aerial imagery of 0.5
+to 2~m per pixel, and at 512 pixels my tiles are 0.5~m per pixel, inside that range.
+
+The network is torchvision's Swin-V2-B~\cite{swinv2}, with 87.9 million parameters against 28.6
+million for ConvNeXt-Tiny. I loaded the SatlasPretrain weights into it, and all the backbone
+weights matched. I then replaced its head with a new two-output linear layer (1,024 inputs). The
+SatlasPretrain weights expect RGB values in $[0, 1]$, so for this model the ImageNet
+normalisation is skipped, while the augmentation is the same. Every layer was trained.
+Table~\ref{tab:satlas} lists the settings. Everything is as for the final model except the batch
+size: a batch of 16 needed 26~GB of GPU memory and did not fit on the 32~GB GPU next to the other
+run. I did not change the learning rate for the smaller batch, and I trained a single seed.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Settings and results of the SatlasPretrain run, next to one network of the final
+  model.}
+  \label{tab:satlas}
+  \begin{tabularx}{\textwidth}{lYY}
+    \toprule
+    & SatlasPretrain run & Final model (each network) \\
+    \midrule
+    Network & Swin-V2-B, SatlasPretrain aerial weights & ConvNeXt-Tiny, ImageNet weights \\
+    Parameters & 87.9 million & 28.6 million \\
+    Input & 512 px, RGB in $[0, 1]$ & 512 px, ImageNet normalisation \\
+    Batch size & 8 & 16 \\
+    Other settings & the same as the final model & as in Table~\ref{tab:settings} \\
+    Seeds & 1 (seed 0) & 3 \\
+    Time per epoch & 14.5 minutes & 8.5 minutes \\
+    Epochs run (best) & 13 (9) & 8 to 10 (4 to 6) \\
+    Validation AP & 0.763 & 0.787 to 0.798 \\
+    AP against my review & 0.57 (0.54--0.61) & 0.70 (seed 0); 0.72 as an ensemble \\
+    AP against OSM & 0.38 & 0.44 to 0.46 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The run stopped after 13 epochs, with its best validation AP, 0.763, at epoch 9. That is below
+every ConvNeXt-Tiny seed. Against my review its AP is 0.57, against 0.70 for ConvNeXt-Tiny with
+the same seed and 0.72 for the ensemble, and the whole run took about three hours. This was one
+run with default settings, so it does not rule out aerial pretraining. I did not try a smaller
+learning rate to go with the smaller batch, a warm-up of the learning rate, a lower learning rate
+for the pretrained layers than for the new head, or more seeds.
+
+% ---------------------------------------------------------------------------------------------
+\begin{thebibliography}{9}
+\bibitem{satlas} F.~Bastani, P.~Wolters, R.~Gupta, J.~Ferdinando and A.~Kembhavi.
+SatlasPretrain: a large-scale dataset for remote sensing image understanding. \emph{ICCV}, 2023.
+\bibitem{cochran} W.~G.~Cochran. \emph{Sampling Techniques}, 3rd edition. Wiley, 1977.
+\bibitem{efron} B.~Efron and R.~J.~Tibshirani. \emph{An Introduction to the Bootstrap}. Chapman
+\& Hall, 1993.
+\bibitem{resnet} K.~He, X.~Zhang, S.~Ren and J.~Sun. Deep residual learning for image
+recognition. \emph{CVPR}, 2016.
+\bibitem{mobilenetv3} A.~Howard et al. Searching for MobileNetV3. \emph{ICCV}, 2019.
+\bibitem{convnext} Z.~Liu, H.~Mao, C.-Y.~Wu, C.~Feichtenhofer, T.~Darrell and S.~Xie. A ConvNet
+for the 2020s. \emph{CVPR}, 2022.
+\bibitem{swinv2} Z.~Liu et al. Swin Transformer V2: scaling up capacity and resolution.
+\emph{CVPR}, 2022.
+\end{thebibliography}
+
+\end{document}
