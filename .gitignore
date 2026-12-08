@@ -1,6 +1,34 @@
-data/
+# Imagery is not in git (13 GB; scripts/download_ortofotos.py fetches it). The small files that
+# define it are: tile lists, tile indexes, city limits, source notes and the OSM courts.
+data/*
+!data/*_tennis_courts.json
+!data/*/
+data/*/*
+!data/*/indice_tiles.csv
+!data/*/limite_municipio_*.geojson
+!data/*/plano_tiles.csv
+!data/*/LEIAME.md
+# Checkpoints of the superseded ResNet-18 runs: their predictions.csv, kept, rebuild the old plan
+experiments/rio_to_sp/*/best.pt
+
 .env/
-scripts/not_teste.ipynb
-scripts/__pycache__
+.venv/
 runs/
+review_package*
+review/serve.log
+scripts/__pycache__
+scripts/not_teste.ipynb
 roteiro_quadras_de_tenis.ipynb
+.DS_Store
+
+# Local only: old review plan and the package for a second reviewer
+review/plan_resnet18/
+docs/guia_revisao.pdf
+docs/reviewer_guide/
+scripts/export_review.py
+
+# SatlasPretrain weights (504 MB), downloaded by hand: see scripts/models.py
+weights/
+
+# Original screen recording of the review (500 MB); docs/review_demo.mp4 is the 720p copy
+docs/review_tennis_courts_program.mov

@@ -1,0 +1,53 @@
+{
+  "created": "2026-12-08T09:03:35",
+  "predictions": [
+    "experiments/final/rj_sp-state_seed0/predictions.csv",
+    "experiments/final/rj_sp-state_seed1/predictions.csv",
+    "experiments/final/rj_sp-state_seed2/predictions.csv"
+  ],
+  "census_top": 1000,
+  "bands": [
+    "3000:600",
+    "8000:600",
+    "end:800"
+  ],
+  "seed": 0,
+  "strata": {
+    "census": {
+      "stratum": "census",
+      "tiles": 1076,
+      "planned": 1076,
+      "first_rank": 1,
+      "last_rank": 20603,
+      "osm_tiles": 316,
+      "osm_courts": 648
+    },
+    "band1": {
+      "stratum": "band1",
+      "tiles": 1968,
+      "planned": 600,
+      "first_rank": 1001,
+      "last_rank": 3000,
+      "osm_tiles": 0,
+      "osm_courts": 0
+    },
+    "band2": {
+      "stratum": "band2",
+      "tiles": 4965,
+      "planned": 600,
+      "first_rank": 3002,
+      "last_rank": 8000,
+      "osm_tiles": 0,
+      "osm_courts": 0
+    },
+    "band3": {
+      "stratum": "band3",
+      "tiles": 16062,
+      "planned": 800,
+      "first_rank": 8001,
+      "last_rank": 24071,
+      "osm_tiles": 0,
+      "osm_courts": 0
+    }
+  }
+}

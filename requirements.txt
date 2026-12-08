@@ -1,7 +1,9 @@
-torch
-torchvision
-numpy
-polars
-Pillow
-tqdm
-certifi
+# Tested with Python 3.13.7 on macOS 14 (demo, review, figures). For GPU training see requirements-gpu.txt.
+torch==2.15.0
+torchvision==0.29.2
+numpy==2.5.5
+polars==2.2.0
+pillow==13.0.0
+tqdm==4.70.1
+certifi==2026.11.20
+matplotlib==3.11.2

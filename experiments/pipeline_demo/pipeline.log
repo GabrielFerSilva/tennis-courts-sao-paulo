@@ -1,0 +1,103 @@
+
+=== [17:55:21] environment
+$ check_env
+python 3.13.7 | macOS-14.7.6-arm64-arm-64bit-Mach-O
+  torch 2.15.0
+  torchvision 0.29.2
+  numpy 2.5.5
+  polars 2.2.0
+  PIL 13.0.0
+  tqdm 4.70.1
+  matplotlib 3.11.2
+  CUDA available: False
+--- ok
+
+=== [17:55:27] 1/4 download imagery and score it with the final models, around -23.5791,-46.6873
+$ .env/bin/python scripts/predict.py --checkpoint experiments/final/rj_sp-state_seed0/best_fp16.pt experiments/final/rj_sp-state_seed1/best_fp16.pt experiments/final/rj_sp-state_seed2/best_fp16.pt --city sp --around -23.5791,-46.6873 --radius 200 --out runs/pipeline/20261208-175521-demo/predict
+9 tiles, 0 on disk, 9 to download
+  downloaded 1/9: data/ortofotos_2023_2024/tiles/7390976/327424_7390976.jpg
+  downloaded 2/9: data/ortofotos_2023_2024/tiles/7391232/327424_7391232.jpg
+  downloaded 3/9: data/ortofotos_2023_2024/tiles/7391488/327424_7391488.jpg
+  downloaded 4/9: data/ortofotos_2023_2024/tiles/7390976/327680_7390976.jpg
+  downloaded 5/9: data/ortofotos_2023_2024/tiles/7391232/327680_7391232.jpg
+  downloaded 6/9: data/ortofotos_2023_2024/tiles/7391488/327680_7391488.jpg
+  downloaded 7/9: data/ortofotos_2023_2024/tiles/7390976/327936_7390976.jpg
+  downloaded 8/9: data/ortofotos_2023_2024/tiles/7391232/327936_7391232.jpg
+  downloaded 9/9: data/ortofotos_2023_2024/tiles/7391488/327936_7391488.jpg
+warning: matrix multiplication crashes on MPS with torch 2.15.0 on macOS 14.7.6; training on the CPU, which is much slower
+scoring with experiments/final/rj_sp-state_seed0/best_fp16.pt (convnext_tiny, 512 px) on cpu
+scoring with experiments/final/rj_sp-state_seed1/best_fp16.pt (convnext_tiny, 512 px) on cpu
+scoring with experiments/final/rj_sp-state_seed2/best_fp16.pt (convnext_tiny, 512 px) on cpu
+
+threshold 0.439 (best F1 of the ensemble on validation)
+   n  P(court)  court?  OSM court  tile
+   1     1.000     yes        yes  data/ortofotos_2023_2024/tiles/7391232/327680_7391232.jpg
+   2     0.940     yes         no  data/ortofotos_2023_2024/tiles/7390976/327680_7390976.jpg
+   3     0.296      no        yes  data/ortofotos_2023_2024/tiles/7390976/327424_7390976.jpg
+   4     0.191      no         no  data/ortofotos_2023_2024/tiles/7391488/327680_7391488.jpg
+   5     0.104      no         no  data/ortofotos_2023_2024/tiles/7390976/327936_7390976.jpg
+   6     0.025      no         no  data/ortofotos_2023_2024/tiles/7391488/327936_7391488.jpg
+   7     0.022      no        yes  data/ortofotos_2023_2024/tiles/7391232/327424_7391232.jpg
+   8     0.013      no         no  data/ortofotos_2023_2024/tiles/7391488/327424_7391488.jpg
+   9     0.012      no         no  data/ortofotos_2023_2024/tiles/7391232/327936_7391232.jpg
+
+2 of 9 tiles above the threshold | runs/pipeline/20261208-175521-demo/predict/predictions.csv | runs/pipeline/20261208-175521-demo/predict/sheet.jpg
+--- ok
+
+=== [18:00:40] 2/4 rebuild the review plan from the final models' scores of all 24,071 tiles
+$ .env/bin/python scripts/review_courts.py plan --predictions experiments/final/rj_sp-state_seed0/predictions.csv experiments/final/rj_sp-state_seed1/predictions.csv experiments/final/rj_sp-state_seed2/predictions.csv --dir runs/pipeline/20261208-175521-demo/plan
+plan of 3076 tiles to review, out of 24071, in runs/pipeline/20261208-175521-demo/plan
+┌─────────┬───────┬─────────┬────────────┬───────────┬───────────┬────────────┐
+│ stratum ┆ tiles ┆ planned ┆ first_rank ┆ last_rank ┆ osm_tiles ┆ osm_courts │
+│ ---     ┆ ---   ┆ ---     ┆ ---        ┆ ---       ┆ ---       ┆ ---        │
+│ str     ┆ u32   ┆ u32     ┆ i64        ┆ i64       ┆ u32       ┆ i64        │
+╞═════════╪═══════╪═════════╪════════════╪═══════════╪═══════════╪════════════╡
+│ census  ┆ 1076  ┆ 1076    ┆ 1          ┆ 20603     ┆ 316       ┆ 648        │
+│ band1   ┆ 1968  ┆ 600     ┆ 1001       ┆ 3000      ┆ 0         ┆ 0          │
+│ band2   ┆ 4965  ┆ 600     ┆ 3002       ┆ 8000      ┆ 0         ┆ 0          │
+│ band3   ┆ 16062 ┆ 800     ┆ 8001       ┆ 24071     ┆ 0         ┆ 0          │
+└─────────┴───────┴─────────┴────────────┴───────────┴───────────┴────────────┘
+tiles with an OSM court by model rank: ranks <= 1000: 240 (76 %) | ranks <= 3000: 272 (86 %) | ranks <= 8000: 307 (97 %) | ranks <= 24071: 316 (100 %)
+--- ok
+
+=== [18:00:41]     the rebuilt plan is the one that was reviewed
+$ cmp runs/pipeline/20261208-175521-demo/plan/plan.csv review/plan.csv
+--- ok
+
+=== [18:00:41] 3/4 estimate the number of courts from the review answers (on a copy of review/)
+$ .env/bin/python scripts/review_courts.py estimate --dir runs/pipeline/20261208-175521-demo/review
+┌────────┬───────┬────────────┬─────────┬──────────┬──────────┬───────────────────┬────────┬─────────────────┬──────────────────┐
+│ name   ┆ tiles ┆ osm_courts ┆ planned ┆ reviewed ┆ unusable ┆ tiles_with_courts ┆ courts ┆ courts_per_tile ┆ estimated_courts │
+│ ---    ┆ ---   ┆ ---        ┆ ---     ┆ ---      ┆ ---      ┆ ---               ┆ ---    ┆ ---             ┆ ---              │
+│ str    ┆ i64   ┆ i64        ┆ i64     ┆ i64      ┆ i64      ┆ i64               ┆ i64    ┆ f64             ┆ f64              │
+╞════════╪═══════╪════════════╪═════════╪══════════╪══════════╪═══════════════════╪════════╪═════════════════╪══════════════════╡
+│ census ┆ 1076  ┆ 648        ┆ 1076    ┆ 1076     ┆ 0        ┆ 582               ┆ 1206   ┆ 1.12            ┆ 1206.00          │
+│ band1  ┆ 1968  ┆ 0          ┆ 600     ┆ 600      ┆ 0        ┆ 30                ┆ 34     ┆ 0.06            ┆ 111.52           │
+│ band2  ┆ 4965  ┆ 0          ┆ 600     ┆ 600      ┆ 0        ┆ 8                 ┆ 10     ┆ 0.02            ┆ 82.75            │
+│ band3  ┆ 16062 ┆ 0          ┆ 800     ┆ 800      ┆ 0        ┆ 1                 ┆ 1      ┆ 0.00            ┆ 20.08            │
+└────────┴───────┴────────────┴─────────┴──────────┴──────────┴───────────────────┴────────┴─────────────────┴──────────────────┘
+
+reviewed 3076 of 3076 planned tiles | courts marked: 1279 (+0 unsure)
+left out by the rules: outside the city 7, same court twice 21 (marks_left_out.csv) | counted: 1251 (+0 unsure)
+with every mark as given, the estimate would be 1460
+
+ESTIMATE: 1420 tennis courts visible in the city of São Paulo, 95 % bootstrap interval 1341-1507
+             difference: 1420 courts (SE 39.0, normal 95 % CI 1344-1497)
+ difference_with_unsure: 1420 courts (SE 39.0, normal 95 % CI 1344-1497)
+              expansion: 1420 courts (SE 39.0, normal 95 % CI 1344-1497)
+  expansion_with_unsure: 1420 courts (SE 39.0, normal 95 % CI 1344-1497)
+warning: band3: only 1 reviewed tiles with courts so far, so its part of the interval is rough; reviewing more of it helps most
+written: runs/pipeline/20261208-175521-demo/review/estimate.json, runs/pipeline/20261208-175521-demo/review/reviewed_tiles.csv, runs/pipeline/20261208-175521-demo/review/courts.geojson (1251 courts)
+--- ok
+
+=== [18:00:42] 4/4 redraw the figures
+$ .env/bin/python scripts/make_plots.py --out runs/pipeline/20261208-175521-demo/figures
+model_comparison: runs/pipeline/20261208-175521-demo/figures/model_comparison.png
+  {'ConvNeXt-Tiny 256 px': (0.524, 0.488), 'ConvNeXt-Tiny 512 px': (0.568, 0.482), 'MobileNetV3-Large 256 px': (0.442, 0.318), 'MobileNetV3-Large 512 px': (0.532, 0.489), 'ResNet-18 256 px': (0.4, 0.275), 'ResNet-18 512 px': (0.499, 0.436), 'ResNet-50 256 px': (0.425, 0.342), 'ResNet-50 512 px': (0.503, 0.427)}
+training_curves: runs/pipeline/20261208-175521-demo/figures/training_curves.png
+sp_transfer: runs/pipeline/20261208-175521-demo/figures/sp_transfer.png
+review_plan: runs/pipeline/20261208-175521-demo/figures/review_plan.png
+estimate: runs/pipeline/20261208-175521-demo/figures/estimate.png
+--- ok
+
+all steps passed | outputs and log in runs/pipeline/20261208-175521-demo

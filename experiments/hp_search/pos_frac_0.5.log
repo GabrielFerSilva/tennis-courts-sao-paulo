@@ -1,0 +1,32 @@
+96 tiles were in two neighbouring cities; one copy of each was kept
+               rj: train 19128 (211)
+          vinhedo: train 1263 (31)
+         valinhos: train 2465 (23)
+        rio_preto: val 6937 (59)
+               sp: test 24071 (316)
+train:  22856 tiles,  265 with a court (1.2 %)
+  val:   6937 tiles,   59 with a court (0.9 %)
+ test:  24071 tiles,  316 with a court (1.3 %)
+baseline: always answering 0 is 99.1 % accurate on validation, with recall 0 | device: cuda
+epoch  1 | loss 0.2451 | val AP 0.619 | P 0.77 R 0.51 F1 0.61 (threshold 0.95) | ignored negatives 0/2001 | 510 s
+epoch  2 | loss 0.0986 | val AP 0.756 | P 0.78 R 0.73 F1 0.75 (threshold 0.95) | ignored negatives 0/1998 | 510 s
+epoch  3 | loss 0.0461 | val AP 0.788 | P 0.79 R 0.76 F1 0.78 (threshold 0.99) | ignored negatives 21/1964 | 504 s
+epoch  4 | loss 0.0377 | val AP 0.767 | P 0.76 R 0.81 F1 0.79 (threshold 0.96) | ignored negatives 16/2000 | 507 s
+epoch  5 | loss 0.0293 | val AP 0.775 | P 0.84 R 0.73 F1 0.78 (threshold 1.00) | ignored negatives 22/2036 | 506 s
+epoch  6 | loss 0.0380 | val AP 0.774 | P 0.75 R 0.80 F1 0.77 (threshold 0.98) | ignored negatives 18/1981 | 232 s
+epoch  7 | loss 0.0145 | val AP 0.800 | P 0.82 R 0.80 F1 0.81 (threshold 1.00) | ignored negatives 9/2037 | 232 s
+epoch  8 | loss 0.0134 | val AP 0.787 | P 0.81 R 0.80 F1 0.80 (threshold 0.46) | ignored negatives 6/1940 | 232 s
+epoch  9 | loss 0.0116 | val AP 0.805 | P 0.85 R 0.80 F1 0.82 (threshold 0.82) | ignored negatives 16/2003 | 232 s
+epoch 10 | loss 0.0116 | val AP 0.804 | P 0.82 R 0.80 F1 0.81 (threshold 0.72) | ignored negatives 10/2033 | 232 s
+epoch 11 | loss 0.0056 | val AP 0.805 | P 0.85 R 0.78 F1 0.81 (threshold 0.96) | ignored negatives 13/1965 | 232 s
+epoch 12 | loss 0.0082 | val AP 0.817 | P 0.84 R 0.78 F1 0.81 (threshold 0.84) | ignored negatives 7/2030 | 232 s
+epoch 13 | loss 0.0053 | val AP 0.819 | P 0.85 R 0.78 F1 0.81 (threshold 0.99) | ignored negatives 5/1980 | 231 s
+epoch 14 | loss 0.0065 | val AP 0.820 | P 0.90 R 0.75 F1 0.81 (threshold 0.99) | ignored negatives 7/2035 | 231 s
+/home/gabriels/tennis-courts-sao-paulo/scripts/train.py:560: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(run_dir / "best.pt", map_location=device)
+epoch 15 | loss 0.0080 | val AP 0.820 | P 0.90 R 0.75 F1 0.81 (threshold 0.98) | ignored negatives 7/1916 | 231 s
+
+best epoch: 15 | threshold picked on validation: 0.976
+test: AP 0.439 | precision 0.464 | recall 0.434 | F1 0.448 (TP 137, FP 158, FN 179)
+precision is measured against OSM, so it is a lower bound: check the false positives in review_suspect_negatives.jpg
+results in runs/hp_search/pos_frac_0.5/20261208-175555_convnext_tiny

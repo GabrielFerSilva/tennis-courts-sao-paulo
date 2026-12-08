@@ -1,0 +1,20 @@
+train:  16283 tiles,  179 with a court (1.1 %)
+  val:   2845 tiles,   32 with a court (1.1 %)
+ test:  24071 tiles,  316 with a court (1.3 %)
+baseline: always answering 0 is 98.9 % accurate on validation, with recall 0 | device: cuda
+epoch  1 | loss 0.2302 | val AP 0.440 | P 0.36 R 0.59 F1 0.45 (threshold 0.97) | ignored negatives 0/3026 | 62 s
+epoch  2 | loss 0.1635 | val AP 0.424 | P 0.35 R 0.69 F1 0.47 (threshold 0.77) | ignored negatives 0/3003 | 62 s
+epoch  3 | loss 0.1217 | val AP 0.443 | P 0.46 R 0.56 F1 0.51 (threshold 0.84) | ignored negatives 7/3018 | 58 s
+epoch  4 | loss 0.0898 | val AP 0.449 | P 0.55 R 0.53 F1 0.54 (threshold 0.69) | ignored negatives 6/3017 | 60 s
+epoch  5 | loss 0.0760 | val AP 0.523 | P 0.53 R 0.59 F1 0.56 (threshold 0.99) | ignored negatives 5/3033 | 59 s
+epoch  6 | loss 0.0809 | val AP 0.512 | P 0.50 R 0.56 F1 0.53 (threshold 0.74) | ignored negatives 2/2971 | 58 s
+epoch  7 | loss 0.0416 | val AP 0.485 | P 0.42 R 0.69 F1 0.52 (threshold 0.43) | ignored negatives 3/3027 | 59 s
+epoch  8 | loss 0.0490 | val AP 0.503 | P 0.42 R 0.72 F1 0.53 (threshold 0.31) | ignored negatives 5/2974 | 60 s
+epoch  9 | loss 0.0350 | val AP 0.511 | P 0.49 R 0.66 F1 0.56 (threshold 0.44) | ignored negatives 4/3036 | 57 s
+validation AP has not improved for 4 epochs; stopping
+/home/gabriels/tennis-courts-sao-paulo/scripts/train.py:471: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(run_dir / "best.pt", map_location=device)
+best epoch: 5 | threshold picked on validation: 0.991
+test: AP 0.107 | precision 0.051 | recall 0.671 | F1 0.094 (TP 212, FP 3962, FN 104)
+precision is measured against OSM, so it is a lower bound: check the false positives in review_suspect_negatives.jpg
+results in runs/rj2sp/seed0/20261206-215848_resnet18

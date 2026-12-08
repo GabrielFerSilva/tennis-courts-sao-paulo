@@ -1,0 +1,12 @@
+$ CUDA_VISIBLE_DEVICES=1 .venv/bin/python runs/final/half_checkpoints.py   (VM, 2026-12-08 08:53 CST)
+# 128 São Paulo tiles per run (the 64 with the highest P(court) and 64 at random), P(court) from:
+#   fp32: the checkpoint as trained; it must match predictions.csv exactly
+#   fp16 / bf16: the same weights rounded to 16 bits and loaded back
+rj_only_seed0: max |fp32 - predictions.csv| 0.00e+00, max |fp16 - fp32| 2.17e-04, max |bf16 - fp32| 1.25e-02
+rj_only_seed1: max |fp32 - predictions.csv| 0.00e+00, max |fp16 - fp32| 3.63e-04, max |bf16 - fp32| 1.76e-03
+rj_only_seed2: max |fp32 - predictions.csv| 0.00e+00, max |fp16 - fp32| 7.38e-05, max |bf16 - fp32| 7.07e-04
+rj_sp-state_seed0: max |fp32 - predictions.csv| 0.00e+00, max |fp16 - fp32| 4.30e-05, max |bf16 - fp32| 8.23e-04
+rj_sp-state_seed1: max |fp32 - predictions.csv| 0.00e+00, max |fp16 - fp32| 1.28e-04, max |bf16 - fp32| 7.06e-04
+rj_sp-state_seed2: max |fp32 - predictions.csv| 0.00e+00, max |fp16 - fp32| 3.69e-04, max |bf16 - fp32| 1.99e-03
+# fp16 moves no probability by more than 0.0004 and halves the file (111 MB -> 56 MB, under GitHub's
+# 100 MB limit), so the repository keeps best_fp16.pt for the three rj_sp-state runs (the final model).

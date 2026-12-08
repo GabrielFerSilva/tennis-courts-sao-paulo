@@ -1,0 +1,13 @@
+group,run,tiles,positives,ap
+"ResNet-18, 256 px, trained on Rio",seed0,24071,316,0.1073
+"ResNet-18, 256 px, trained on Rio",seed1,24071,316,0.1579
+"ResNet-18, 256 px, trained on Rio",seed2,24071,316,0.1653
+"ResNet-18, 256 px, trained on Rio",mean of the seeds' P(court),24071,316,0.1958
+"ConvNeXt-Tiny, 512 px, trained on Rio",rj_only_seed0,24071,316,0.4066
+"ConvNeXt-Tiny, 512 px, trained on Rio",rj_only_seed1,24071,316,0.396
+"ConvNeXt-Tiny, 512 px, trained on Rio",rj_only_seed2,24071,316,0.3978
+"ConvNeXt-Tiny, 512 px, trained on Rio",mean of the seeds' P(court),24071,316,0.4277
+"ConvNeXt-Tiny, 512 px, Rio + Vinhedo + Valinhos",rj_sp-state_seed0,24071,316,0.4635
+"ConvNeXt-Tiny, 512 px, Rio + Vinhedo + Valinhos",rj_sp-state_seed1,24071,316,0.4395
+"ConvNeXt-Tiny, 512 px, Rio + Vinhedo + Valinhos",rj_sp-state_seed2,24071,316,0.4611
+"ConvNeXt-Tiny, 512 px, Rio + Vinhedo + Valinhos",mean of the seeds' P(court),24071,316,0.4685

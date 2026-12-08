@@ -1,0 +1,24 @@
+{'scenario': 'few unmapped', 'true_courts': 822, 'reviewed_share': 1.0, 'mean_estimate': 821, 'half_width': 102, 'bootstrap_coverage': 0.868, 'normal_coverage': np.float64(0.828)}
+{'scenario': 'few unmapped', 'true_courts': 822, 'reviewed_share': 0.5, 'mean_estimate': 822, 'half_width': 126, 'bootstrap_coverage': 0.87, 'normal_coverage': np.float64(0.802)}
+{'scenario': 'few unmapped', 'true_courts': 822, 'reviewed_share': 0.25, 'mean_estimate': 822, 'half_width': 157, 'bootstrap_coverage': 0.868, 'normal_coverage': np.float64(0.818)}
+{'scenario': 'middle', 'true_courts': 1135, 'reviewed_share': 1.0, 'mean_estimate': 1137, 'half_width': 174, 'bootstrap_coverage': 0.944, 'normal_coverage': np.float64(0.906)}
+{'scenario': 'middle', 'true_courts': 1135, 'reviewed_share': 0.5, 'mean_estimate': 1121, 'half_width': 230, 'bootstrap_coverage': 0.938, 'normal_coverage': np.float64(0.884)}
+{'scenario': 'middle', 'true_courts': 1135, 'reviewed_share': 0.25, 'mean_estimate': 1136, 'half_width': 306, 'bootstrap_coverage': 0.866, 'normal_coverage': np.float64(0.84)}
+{'scenario': 'many unmapped', 'true_courts': 1822, 'reviewed_share': 1.0, 'mean_estimate': 1824, 'half_width': 286, 'bootstrap_coverage': 0.94, 'normal_coverage': np.float64(0.914)}
+{'scenario': 'many unmapped', 'true_courts': 1822, 'reviewed_share': 0.5, 'mean_estimate': 1818, 'half_width': 397, 'bootstrap_coverage': 0.924, 'normal_coverage': np.float64(0.904)}
+{'scenario': 'many unmapped', 'true_courts': 1822, 'reviewed_share': 0.25, 'mean_estimate': 1844, 'half_width': 557, 'bootstrap_coverage': 0.9, 'normal_coverage': np.float64(0.882)}
+┌───────────────┬─────────────┬────────────────┬───────────────┬────────────┬────────────────────┬─────────────────┐
+│ scenario      ┆ true_courts ┆ reviewed_share ┆ mean_estimate ┆ half_width ┆ bootstrap_coverage ┆ normal_coverage │
+│ ---           ┆ ---         ┆ ---            ┆ ---           ┆ ---        ┆ ---                ┆ ---             │
+│ str           ┆ i64         ┆ f64            ┆ i64           ┆ i64        ┆ f64                ┆ f64             │
+╞═══════════════╪═════════════╪════════════════╪═══════════════╪════════════╪════════════════════╪═════════════════╡
+│ few unmapped  ┆ 822         ┆ 1.0            ┆ 821           ┆ 102        ┆ 0.868              ┆ 0.828           │
+│ few unmapped  ┆ 822         ┆ 0.5            ┆ 822           ┆ 126        ┆ 0.87               ┆ 0.802           │
+│ few unmapped  ┆ 822         ┆ 0.25           ┆ 822           ┆ 157        ┆ 0.868              ┆ 0.818           │
+│ middle        ┆ 1135        ┆ 1.0            ┆ 1137          ┆ 174        ┆ 0.944              ┆ 0.906           │
+│ middle        ┆ 1135        ┆ 0.5            ┆ 1121          ┆ 230        ┆ 0.938              ┆ 0.884           │
+│ middle        ┆ 1135        ┆ 0.25           ┆ 1136          ┆ 306        ┆ 0.866              ┆ 0.84            │
+│ many unmapped ┆ 1822        ┆ 1.0            ┆ 1824          ┆ 286        ┆ 0.94               ┆ 0.914           │
+│ many unmapped ┆ 1822        ┆ 0.5            ┆ 1818          ┆ 397        ┆ 0.924              ┆ 0.904           │
+│ many unmapped ┆ 1822        ┆ 0.25           ┆ 1844          ┆ 557        ┆ 0.9                ┆ 0.882           │
+└───────────────┴─────────────┴────────────────┴───────────────┴────────────┴────────────────────┴─────────────────┘

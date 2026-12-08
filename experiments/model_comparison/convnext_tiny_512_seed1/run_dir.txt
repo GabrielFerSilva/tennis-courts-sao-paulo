@@ -1,0 +1,1 @@
+runs/models/convnext_tiny_512_seed1/20261207-185745_convnext_tiny

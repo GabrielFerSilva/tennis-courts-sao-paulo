@@ -1,0 +1,4 @@
+model,runs,tiles_scored,ap_review,ap_review_95,ap_osm,threshold,precision_review,recall_review,precision_osm,recall_osm,court_tiles_in_top_1000,court_tiles_in_top_3000,ap_minus_final_95
+final,3,24071,0.715,"[0.668, 0.765]",0.469,0.439,0.829,0.577,0.382,0.649,0.702,0.857,
+rio_only,3,24071,0.706,"[0.66, 0.752]",0.428,0.652,0.893,0.498,0.419,0.576,0.688,0.845,"[-0.076, 0.059]"
+resnet18_rio,3,24071,0.239,"[0.23, 0.248]",0.196,0.962,0.35,0.159,0.239,0.256,0.314,0.567,"[-0.527, -0.429]"

@@ -1,0 +1,24 @@
+               sp: train 16856 (218) | val 3603 (49) | test 3612 (49)
+               rj: train 13387 (151) | val 2872 (27) | test 2869 (33)
+train:  30243 tiles,  369 with a court (1.2 %)
+  val:   6475 tiles,   76 with a court (1.2 %)
+ test:   6481 tiles,   82 with a court (1.3 %)
+baseline: always answering 0 is 98.8 % accurate on validation, with recall 0 | device: cuda
+epoch  1 | loss 0.3252 | val AP 0.337 | P 0.35 R 0.42 F1 0.38 (threshold 0.88) | ignored negatives 0/3000 | 90 s
+epoch  2 | loss 0.2247 | val AP 0.307 | P 0.40 R 0.38 F1 0.39 (threshold 0.91) | ignored negatives 0/3005 | 104 s
+epoch  3 | loss 0.1823 | val AP 0.403 | P 0.40 R 0.42 F1 0.41 (threshold 0.88) | ignored negatives 2/2982 | 92 s
+epoch  4 | loss 0.1584 | val AP 0.350 | P 0.56 R 0.37 F1 0.44 (threshold 0.97) | ignored negatives 1/2961 | 93 s
+epoch  5 | loss 0.1306 | val AP 0.426 | P 0.45 R 0.51 F1 0.48 (threshold 0.92) | ignored negatives 0/2987 | 101 s
+epoch  6 | loss 0.0951 | val AP 0.447 | P 0.64 R 0.37 F1 0.47 (threshold 0.98) | ignored negatives 2/3010 | 92 s
+epoch  7 | loss 0.0916 | val AP 0.465 | P 0.58 R 0.46 F1 0.51 (threshold 0.95) | ignored negatives 5/3005 | 101 s
+epoch  8 | loss 0.0770 | val AP 0.439 | P 0.52 R 0.43 F1 0.47 (threshold 0.96) | ignored negatives 6/3014 | 92 s
+epoch  9 | loss 0.0757 | val AP 0.425 | P 0.62 R 0.39 F1 0.48 (threshold 0.98) | ignored negatives 2/2955 | 98 s
+epoch 10 | loss 0.0561 | val AP 0.441 | P 0.60 R 0.41 F1 0.48 (threshold 0.97) | ignored negatives 2/3029 | 80 s
+epoch 11 | loss 0.0445 | val AP 0.445 | P 0.67 R 0.41 F1 0.51 (threshold 0.95) | ignored negatives 4/3000 | 102 s
+validation AP has not improved for 4 epochs; stopping
+/home/gabriels/tennis-courts-sao-paulo/scripts/train.py:552: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(run_dir / "best.pt", map_location=device)
+best epoch: 7 | threshold picked on validation: 0.953
+test: AP 0.339 | precision 0.525 | recall 0.256 | F1 0.344 (TP 21, FP 19, FN 61)
+precision is measured against OSM, so it is a lower bound: check the false positives in review_suspect_negatives.jpg
+results in runs/models/mobilenet_v3_large_256_seed2/20261207-225427_mobilenet_v3_large

@@ -1,0 +1,51 @@
+[07 18:01:51] start resnet18_256_seed0
+[07 18:01:51] start resnet18_256_seed1
+[07 18:01:51] start resnet18_256_seed2
+[07 18:17:27] end resnet18_256_seed2 (exit 0)
+[07 18:17:27] start resnet18_512_seed0
+[07 18:27:30] end resnet18_256_seed1 (exit 0)
+[07 18:27:30] start resnet18_512_seed1
+[07 18:29:28] end resnet18_256_seed0 (exit 0)
+[07 18:29:28] start resnet18_512_seed2
+[07 18:52:37] end resnet18_512_seed0 (exit 0)
+[07 18:52:37] start convnext_tiny_512_seed0
+[07 18:57:41] end resnet18_512_seed2 (exit 0)
+[07 18:57:41] start convnext_tiny_512_seed1
+[07 19:01:34] end resnet18_512_seed1 (exit 0)
+[07 19:01:34] start convnext_tiny_512_seed2
+[07 20:04:11] end convnext_tiny_512_seed1 (exit 0)
+[07 20:04:11] start mobilenet_v3_large_512_seed0
+[07 20:23:47] end mobilenet_v3_large_512_seed0 (exit 0)
+[07 20:23:47] start mobilenet_v3_large_512_seed1
+[07 20:47:11] end mobilenet_v3_large_512_seed1 (exit 0)
+[07 20:47:11] start mobilenet_v3_large_512_seed2
+[07 21:16:37] end mobilenet_v3_large_512_seed2 (exit 0)
+[07 21:16:37] start resnet50_512_seed0
+[07 21:16:46] end convnext_tiny_512_seed2 (exit 0)
+[07 21:16:46] start resnet50_512_seed1
+[07 21:51:04] end resnet50_512_seed1 (exit 0)
+[07 21:51:04] start resnet50_512_seed2
+[07 21:52:46] end convnext_tiny_512_seed0 (exit 0)
+[07 21:52:46] start part11_resnet18_256_test-rj
+[07 22:03:45] end part11_resnet18_256_test-rj (exit 0)
+[07 22:03:45] start convnext_tiny_256_seed0
+[07 22:12:35] end resnet50_512_seed0 (exit 0)
+[07 22:12:35] start convnext_tiny_256_seed1
+[07 22:30:51] end convnext_tiny_256_seed1 (exit 0)
+[07 22:30:51] start convnext_tiny_256_seed2
+[07 22:31:33] end convnext_tiny_256_seed0 (exit 0)
+[07 22:31:33] start mobilenet_v3_large_256_seed0
+[07 22:41:34] end resnet50_512_seed2 (exit 0)
+[07 22:41:34] start mobilenet_v3_large_256_seed1
+[07 22:54:22] end convnext_tiny_256_seed2 (exit 0)
+[07 22:54:22] start mobilenet_v3_large_256_seed2
+[07 22:55:10] end mobilenet_v3_large_256_seed0 (exit 0)
+[07 22:55:10] start resnet50_256_seed0
+[07 22:59:59] end mobilenet_v3_large_256_seed1 (exit 0)
+[07 22:59:59] start resnet50_256_seed1
+[07 23:13:52] end mobilenet_v3_large_256_seed2 (exit 0)
+[07 23:13:52] start resnet50_256_seed2
+[07 23:16:00] end resnet50_256_seed1 (exit 0)
+[07 23:16:05] end resnet50_256_seed0 (exit 0)
+[07 23:29:01] end resnet50_256_seed2 (exit 0)
+[07 23:29:01] queue finished

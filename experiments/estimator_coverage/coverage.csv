@@ -1,0 +1,10 @@
+scenario,true_courts,reviewed_share,mean_estimate,half_width,bootstrap_coverage,normal_coverage
+few unmapped,822,1.0,821,102,0.868,0.828
+few unmapped,822,0.5,822,126,0.87,0.802
+few unmapped,822,0.25,822,157,0.868,0.818
+middle,1135,1.0,1137,174,0.944,0.906
+middle,1135,0.5,1121,230,0.938,0.884
+middle,1135,0.25,1136,306,0.866,0.84
+many unmapped,1822,1.0,1824,286,0.94,0.914
+many unmapped,1822,0.5,1818,397,0.924,0.904
+many unmapped,1822,0.25,1844,557,0.9,0.882

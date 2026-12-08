@@ -28,11 +28,17 @@ with two problems of these labels.
 
 The train/validation/test split is spatial, by blocks of --block-m metres, so that
 neighbouring tiles (the same club, the same condominium) do not end up on different
-sides. With --test-city, a whole city becomes the test set.
+sides, and stratified, so that each side also gets its share of the courts (--split).
+With --test-city, a whole city becomes the test set, and with --val-cities, whole cities
+become the validation set. Tiles of other cities closer than --buffer-m to the test city
+(or to a validation city) are left out, because neighbouring municipalities share the
+tiles along their border.
 
 Usage, from the repository root:
   .env/bin/python scripts/train.py --model resnet18
   .env/bin/python scripts/train.py --test-city rj                      # train on SP, test on Rio
+  .env/bin/python scripts/train.py --cities rj vinhedo valinhos rio_preto campinas \\
+      --val-cities sorocaba jundiai --test-city sp                     # São Paulo is never seen
   .env/bin/python scripts/train.py --review runs/<run>/review.csv      # retrain with reviewed labels
   .env/bin/python scripts/train.py --limit-tiles 200 --epochs 1        # quick smoke test
 """
@@ -57,6 +63,7 @@ from PIL import Image, ImageDraw
 from torch.utils.data import RandomSampler, Sampler, WeightedRandomSampler
 from tqdm import tqdm
 
+import download_ortofotos
 import models as model_zoo
 from preprocessing_data import create_dataloader, create_dataset, load_labels
 
@@ -68,9 +75,14 @@ CITIES = {
     "rj": {"courts": DATA / "rio_tennis_courts.json",
            "index": DATA / "rio_ortofotos_2024" / "indice_tiles.csv"},
 }
+# The other cities of the SP state orthophoto: the same imagery as the city of São Paulo
+CITIES.update({key: {"courts": DATA / f"{key}_tennis_courts.json",
+                     "index": download_ortofotos.CITIES[key]["out"] / "indice_tiles.csv"}
+               for key in download_ortofotos.SP_STATE})
+TILE_M = download_ortofotos.TILE_M  # every city is on the same grid of 256 m tiles (EPSG:31983)
 MODELS = ([f"resnet{s}" for s in ("18", "34", "50", "101", "152")]
           + [f"vgg{s}{bn}" for s in ("11", "13", "16", "19") for bn in ("", "_bn")]
-          + ["mobilenet_v2", "mobilenet_v3_small", "mobilenet_v3_large"])
+          + ["mobilenet_v2", "mobilenet_v3_small", "mobilenet_v3_large", "convnext_tiny", "satlas_swinb_aerial"])
 SPLITS = ("train", "val", "test")
 IMAGENET_MEAN = torch.tensor([0.485, 0.456, 0.406]).view(3, 1, 1)
 IMAGENET_STD = torch.tensor([0.229, 0.224, 0.225]).view(3, 1, 1)
@@ -114,16 +126,107 @@ def load_tiles(cities, review_files):
     return tiles.sort("path")
 
 
-def assign_splits(tiles, block_m, test_city, seed):
-    """Spatial split: every block_m x block_m block goes entirely to one side."""
-    def side(city, bx, by):
-        r = random.Random(f"{seed}:{city}:{bx}:{by}").random()
-        if test_city:
-            return "test" if city == test_city else ("val" if r < 0.15 else "train")
-        return "train" if r < 0.70 else ("val" if r < 0.85 else "test")
+def assign_splits(tiles, block_m, test_city, seed, method="stratified", val_cities=(), buffer_m=2048):
+    """Train / val / test split, in the split column ("excluded" for the tiles left out).
 
-    keys = tiles.select("city", pl.col("e_min") // block_m, pl.col("n_min") // block_m)
-    return tiles.with_columns(pl.Series("split", [side(*k) for k in keys.iter_rows()]))
+    test: with test_city, that whole city. Every other tile closer than buffer_m to it is
+    excluded, so that no court, club or condominium of the test set is seen in training or
+    validation (neighbouring municipalities share the tiles along their border).
+    val: with val_cities, those whole cities, and the training tiles closer than buffer_m to
+    them are excluded as well. Without val_cities, val (and test, without test_city) are
+    spatial blocks of the other cities, drawn by block_split.
+
+    Neighbouring cities can bring the same tile twice. Only one copy is kept: the one of the
+    first city in the order test city, val cities, other cities."""
+    val_cities = list(val_cities)
+    order = ([test_city] if test_city else []) + val_cities + sorted(set(tiles["city"]) - {test_city, *val_cities})
+    n = tiles.height
+    tiles = (tiles.with_columns(pl.col("city").replace_strict({c: i for i, c in enumerate(order)}).alias("_rank"))
+             .sort("_rank", "path").unique(subset=["e_min", "n_min"], keep="first", maintain_order=True)
+             .drop("_rank"))
+    if tiles.height < n:
+        print(f"{n - tiles.height} tiles were in two neighbouring cities; one copy of each was kept")
+
+    is_test = pl.col("city") == test_city if test_city else pl.lit(False)
+    tiles = tiles.with_columns(
+        pl.when(is_test).then(pl.lit("test"))
+        .when(pl.col("city").is_in(val_cities)).then(pl.lit("val"))
+        .otherwise(pl.lit(None, dtype=pl.String)).alias("split"))
+    if test_city and buffer_m:
+        tiles = exclude_near(tiles, "test", buffer_m)
+    if val_cities:
+        tiles = tiles.with_columns(pl.col("split").fill_null("train"))
+        if buffer_m:
+            tiles = exclude_near(tiles, "val", buffer_m, protect=["test"])
+    else:
+        tiles = block_split(tiles, block_m, test_city, seed, method)
+    return tiles.sort("path")
+
+
+def exclude_near(tiles, ref, dist_m, protect=()):
+    """Marks as "excluded" the tiles closer than dist_m to some tile of split ref (the gap
+    between the tile edges, along each axis), except those of split ref or of a split in
+    protect."""
+    k = math.ceil(dist_m / TILE_M)  # tiles k cells apart are (k - 1) * TILE_M < dist_m apart
+    cells = tiles.filter(pl.col("split") == ref).select(
+        (pl.col("e_min") // TILE_M).alias("_i"), (pl.col("n_min") // TILE_M).alias("_j"))
+    shifts = pl.DataFrame({"_d": list(range(-k, k + 1))})
+    for axis in ("_i", "_j"):  # grow the set of cells by k cells along each axis
+        cells = cells.join(shifts, how="cross").with_columns(pl.col(axis) + pl.col("_d")).drop("_d").unique()
+    keep = pl.col("split").is_in([ref, *protect]).fill_null(False)
+    return (tiles.with_columns((pl.col("e_min") // TILE_M).alias("_i"), (pl.col("n_min") // TILE_M).alias("_j"))
+            .join(cells.with_columns(pl.lit(True).alias("_near")), on=["_i", "_j"], how="left")
+            .with_columns(pl.when(pl.col("_near").fill_null(False) & ~keep).then(pl.lit("excluded"))
+                          .otherwise(pl.col("split")).alias("split"))
+            .drop("_i", "_j", "_near"))
+
+
+def block_split(tiles, block_m, test_city, seed, method):
+    """Spatial split of the tiles that have no split yet: every block_m x block_m block goes
+    entirely to one side, so neighbouring tiles (the same club, the same condominium) never end
+    up on different sides. A block on the border of two cities goes with the city that has
+    most of its tiles.
+
+    method="stratified" (default): in each city, blocks are taken in random order and each one
+    goes to the side that is furthest below its share: its share of courts for blocks with
+    courts, its share of tiles for the others. Courts cluster in a few blocks, so a plain draw
+    of blocks can leave a side with almost no courts (8 of Rio's 211 in val with --test-city sp
+    and seed 0). The OSM label is used, not the reviewed one, so reviews do not move the split.
+    method="random": each block is drawn independently (the split of the first runs)."""
+    shares = {"train": 0.85, "val": 0.15} if test_city else {"train": 0.70, "val": 0.15, "test": 0.15}
+    todo = tiles.filter(pl.col("split").is_null()).with_columns(
+        (pl.col("e_min") // block_m).alias("bx"), (pl.col("n_min") // block_m).alias("by"))
+    blocks = (todo.group_by("bx", "by")
+              .agg(pl.col("city").mode().sort().first(), pl.len().alias("n_tiles"),
+                   pl.col("label_osm").sum().alias("n_pos"))
+              .sort("city", "bx", "by"))
+    sides = []
+    for city in blocks["city"].unique().sort():
+        rows = blocks.filter(pl.col("city") == city).rows(named=True)
+        if method == "random":
+            for r in rows:
+                u = random.Random(f"{seed}:{city}:{r['bx']}:{r['by']}").random()
+                if test_city:
+                    side = "val" if u < 0.15 else "train"
+                else:
+                    side = "train" if u < 0.70 else ("val" if u < 0.85 else "test")
+                sides.append((r["bx"], r["by"], side))
+            continue
+        random.Random(f"{seed}:{city}").shuffle(rows)
+        rows.sort(key=lambda r: r["n_pos"] == 0)  # blocks with courts first; the sort keeps the shuffled order
+        total = {"n_pos": sum(r["n_pos"] for r in rows), "n_tiles": sum(r["n_tiles"] for r in rows)}
+        got = {s: {"n_pos": 0, "n_tiles": 0} for s in shares}
+        for r in rows:
+            key = "n_pos" if r["n_pos"] else "n_tiles"
+            side = max(shares, key=lambda s: shares[s] * total[key] - got[s][key])
+            got[side]["n_pos"] += r["n_pos"]
+            got[side]["n_tiles"] += r["n_tiles"]
+            sides.append((r["bx"], r["by"], side))
+    sides = pl.DataFrame(sides, schema={"bx": todo["bx"].dtype, "by": todo["by"].dtype, "_side": pl.String},
+                         orient="row")
+    todo = (todo.join(sides, on=["bx", "by"], how="left")
+            .with_columns(pl.col("_side").alias("split")).drop("bx", "by", "_side"))
+    return pl.concat([tiles.filter(pl.col("split").is_not_null()), todo])
 
 
 def limit_tiles(tiles, n, seed):
@@ -142,11 +245,12 @@ def limit_tiles(tiles, n, seed):
 # --------------------------------------------------------------------------
 class TileTransform:
     """Transform given to SatImgset: resizing, augmentation (training only) and ImageNet
-    normalization. It is a module-level class, not a lambda, because DataLoader workers on
-    macOS start with spawn and receive the dataset, transform included, through pickle."""
+    normalization (unit=True: none, RGB stays in [0, 1], as the SatlasPretrain models expect).
+    It is a module-level class, not a lambda, because DataLoader workers on macOS start with
+    spawn and receive the dataset, transform included, through pickle."""
 
-    def __init__(self, img_size, augment):
-        self.img_size, self.augment = img_size, augment
+    def __init__(self, img_size, augment, unit=False):
+        self.img_size, self.augment, self.unit = img_size, augment, unit
 
     def __call__(self, x):
         if x.shape[-1] != self.img_size:
@@ -161,13 +265,18 @@ class TileTransform:
             brightness, contrast = 1 + (torch.rand(2) - 0.5) * 0.3
             mean = x.mean()
             x = ((x - mean) * contrast + mean * brightness).clamp(0, 1)
-        return (x - IMAGENET_MEAN) / IMAGENET_STD
+        return x if self.unit else (x - IMAGENET_MEAN) / IMAGENET_STD
 
 
-def make_dataset(df, img_size, augment):
+def unit_input(model_name):
+    """Models that take RGB in [0, 1] instead of ImageNet-normalized input."""
+    return model_name.startswith("satlas")
+
+
+def make_dataset(df, img_size, augment, unit=False):
     """create_dataset over the absolute paths of the tiles in df."""
     df = df.with_columns(pl.concat_str([pl.lit(REPO.as_posix()), pl.col("path")], separator="/").alias("path"))
-    return create_dataset(df, transform=TileTransform(img_size, augment))
+    return create_dataset(df, transform=TileTransform(img_size, augment, unit))
 
 
 class NegativeSubsampler(Sampler):
@@ -197,7 +306,7 @@ def make_train_loader(df, args):
     labels = df["label"].to_numpy()
     n_pos = int(labels.sum())
     n_neg = len(labels) - n_pos
-    ds = make_dataset(df, args.img_size, augment=True)
+    ds = make_dataset(df, args.img_size, augment=True, unit=unit_input(args.model))
     g = torch.Generator().manual_seed(args.seed)
     if args.balance == "sampler":
         w = np.where(labels == 1, args.pos_frac / n_pos, (1 - args.pos_frac) / n_neg)
@@ -214,7 +323,7 @@ def make_train_loader(df, args):
 
 
 def make_eval_loader(df, args):
-    return create_dataloader(make_dataset(df, args.img_size, augment=False),
+    return create_dataloader(make_dataset(df, args.img_size, augment=False, unit=unit_input(args.model)),
                              batch_size=args.batch_size * 2, num_workers=args.workers,
                              worker_init_fn=_worker_init)
 
@@ -222,13 +331,17 @@ def make_eval_loader(df, args):
 # --------------------------------------------------------------------------
 # model, device, loss and metrics
 # --------------------------------------------------------------------------
-def build_model(name):
+def build_model(name, pretrained=True):
     if name.startswith("resnet"):
-        return model_zoo.resnet(name[len("resnet"):])
+        return model_zoo.resnet(name[len("resnet"):], pretrained=pretrained)
     if name.startswith("vgg"):
         size, _, bn = name[len("vgg"):].partition("_")
-        return model_zoo.vgg(size, batch_norm=bn == "bn")
-    return model_zoo.mobilenet(name[len("mobilenet_"):])
+        return model_zoo.vgg(size, batch_norm=bn == "bn", pretrained=pretrained)
+    if name == "convnext_tiny":
+        return model_zoo.convnext_tiny(pretrained=pretrained)
+    if name == "satlas_swinb_aerial":
+        return model_zoo.satlas_swinb_aerial(pretrained=pretrained)
+    return model_zoo.mobilenet(name[len("mobilenet_"):], pretrained=pretrained)
 
 
 def use_certifi():
@@ -358,11 +471,23 @@ def main(args):
     torch.manual_seed(args.seed)
     use_certifi()
     device = pick_device(args.device)
-    cities = list(dict.fromkeys(args.cities + ([args.test_city] if args.test_city else [])))
-    if args.test_city and len(cities) < 2:
-        raise SystemExit("--test-city needs another city in --cities to train on")
+    val_cities = list(dict.fromkeys(args.val_cities))
+    cities = list(dict.fromkeys(args.cities + val_cities + ([args.test_city] if args.test_city else [])))
+    if val_cities and not args.test_city:
+        raise SystemExit("--val-cities needs a --test-city")
+    if args.test_city in val_cities:
+        raise SystemExit("the --test-city cannot also be in --val-cities")
+    if len(set(cities) - set(val_cities) - {args.test_city}) == 0:
+        raise SystemExit("--cities needs a city that is neither the --test-city nor in --val-cities, to train on")
 
-    tiles = assign_splits(load_tiles(cities, args.review), args.block_m, args.test_city, args.seed)
+    split_seed = args.seed if args.split_seed is None else args.split_seed
+    tiles = assign_splits(load_tiles(cities, args.review), args.block_m, args.test_city, split_seed, args.split,
+                          val_cities, args.buffer_m)
+    counts = {(c, s): (n, p) for c, s, n, p in
+              tiles.group_by("city", "split").agg(pl.len(), pl.col("label").sum()).iter_rows()}
+    for c in cities:  # tiles (with a court) of each city on each side
+        print(f"{c:>17}: " + " | ".join(f"{s} {counts[c, s][0]} ({counts[c, s][1]})"
+                                         for s in (*SPLITS, "excluded") if (c, s) in counts))
     if args.limit_tiles:
         tiles = limit_tiles(tiles, args.limit_tiles, args.seed)
     sets = {s: tiles.filter(pl.col("split") == s) for s in SPLITS}
@@ -468,7 +593,14 @@ def parse_args():
     ap.add_argument("--model", default="resnet18", choices=MODELS)
     ap.add_argument("--cities", nargs="+", default=["sp", "rj"], choices=list(CITIES))
     ap.add_argument("--test-city", choices=list(CITIES), help="use a whole city as the test set")
+    ap.add_argument("--val-cities", nargs="+", default=[], choices=list(CITIES),
+                    help="use these whole cities as the validation set, instead of blocks of the training cities")
+    ap.add_argument("--buffer-m", type=int, default=2048,
+                    help="tiles closer than this to the test city, and training tiles closer than this to the "
+                         "--val-cities, are left out (0 turns it off)")
     ap.add_argument("--block-m", type=int, default=2048, help="side of the spatial split blocks, in metres")
+    ap.add_argument("--split", choices=["stratified", "random"], default="stratified",
+                    help="stratified: each side gets its share of courts too; random: the split of the first runs")
     ap.add_argument("--img-size", type=int, default=512, help="model input size in pixels (tiles are 1024 px)")
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--epochs", type=int, default=15)
@@ -488,7 +620,9 @@ def parse_args():
     ap.add_argument("--review-train", action="store_true", help="also look for suspects in the training set (slower)")
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--device", default="auto", help="auto, mps, cuda or cpu")
-    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--seed", type=int, default=0, help="seed of the training (and of the split, unless --split-seed)")
+    ap.add_argument("--split-seed", type=int,
+                    help="seed of the spatial split (default: --seed); fix it to compare training seeds on the same test set")
     ap.add_argument("--limit-tiles", type=int, default=0, help="use at most N tiles per split (quick test)")
     ap.add_argument("--out", default=str(REPO / "runs"), help="folder where each run creates its subfolder")
     return ap.parse_args()

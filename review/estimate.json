@@ -1,0 +1,103 @@
+{
+  "strata": [
+    {
+      "name": "census",
+      "tiles": 1076,
+      "osm_courts": 648,
+      "planned": 1076,
+      "reviewed": 1076,
+      "unusable": 0,
+      "tiles_with_courts": 582,
+      "courts": 1206,
+      "courts_per_tile": 1.120817843866171,
+      "estimated_courts": 1206.0
+    },
+    {
+      "name": "band1",
+      "tiles": 1968,
+      "osm_courts": 0,
+      "planned": 600,
+      "reviewed": 600,
+      "unusable": 0,
+      "tiles_with_courts": 30,
+      "courts": 34,
+      "courts_per_tile": 0.056666666666666664,
+      "estimated_courts": 111.52
+    },
+    {
+      "name": "band2",
+      "tiles": 4965,
+      "osm_courts": 0,
+      "planned": 600,
+      "reviewed": 600,
+      "unusable": 0,
+      "tiles_with_courts": 8,
+      "courts": 10,
+      "courts_per_tile": 0.016666666666666666,
+      "estimated_courts": 82.75
+    },
+    {
+      "name": "band3",
+      "tiles": 16062,
+      "osm_courts": 0,
+      "planned": 800,
+      "reviewed": 800,
+      "unusable": 0,
+      "tiles_with_courts": 1,
+      "courts": 1,
+      "courts_per_tile": 0.00125,
+      "estimated_courts": 20.0775
+    }
+  ],
+  "found": 1251,
+  "found_unsure": 0,
+  "reviewed": 3076,
+  "planned": 3076,
+  "difference": {
+    "total": 1420.3475,
+    "se": 38.953546932261816,
+    "ci": [
+      1343.9999503404565,
+      1496.6950496595437
+    ],
+    "bootstrap_ci": [
+      1340.5983749999998,
+      1506.5738125
+    ]
+  },
+  "difference_with_unsure": {
+    "total": 1420.3475,
+    "se": 38.953546932261816,
+    "ci": [
+      1343.9999503404565,
+      1496.6950496595437
+    ]
+  },
+  "expansion": {
+    "total": 1420.3474999999999,
+    "se": 38.953546932261816,
+    "ci": [
+      1343.9999503404563,
+      1496.6950496595434
+    ]
+  },
+  "expansion_with_unsure": {
+    "total": 1420.3474999999999,
+    "se": 38.953546932261816,
+    "ci": [
+      1343.9999503404563,
+      1496.6950496595434
+    ]
+  },
+  "warnings": [
+    "band3: only 1 reviewed tiles with courts so far, so its part of the interval is rough; reviewing more of it helps most"
+  ],
+  "marks_left_out": {
+    "outside the city": 7,
+    "same court twice": 21
+  },
+  "every_mark_as_given": {
+    "found": 1279,
+    "total": 1460.1825000000001
+  }
+}

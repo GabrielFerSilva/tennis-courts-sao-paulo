@@ -1,0 +1,25 @@
+train:  16257 tiles,  179 with a court (1.1 %)
+  val:   2871 tiles,   32 with a court (1.1 %)
+ test:  24071 tiles,  316 with a court (1.3 %)
+baseline: always answering 0 is 98.9 % accurate on validation, with recall 0 | device: cuda
+epoch  1 | loss 0.2541 | val AP 0.383 | P 0.45 R 0.41 F1 0.43 (threshold 0.90) | ignored negatives 0/3006 | 67 s
+epoch  2 | loss 0.1547 | val AP 0.373 | P 0.32 R 0.69 F1 0.44 (threshold 0.88) | ignored negatives 0/3009 | 58 s
+epoch  3 | loss 0.1167 | val AP 0.486 | P 0.44 R 0.53 F1 0.48 (threshold 0.96) | ignored negatives 7/2985 | 63 s
+epoch  4 | loss 0.1021 | val AP 0.420 | P 0.43 R 0.56 F1 0.49 (threshold 0.57) | ignored negatives 10/3019 | 55 s
+epoch  5 | loss 0.0806 | val AP 0.459 | P 0.44 R 0.59 F1 0.51 (threshold 0.95) | ignored negatives 9/3038 | 58 s
+epoch  6 | loss 0.0587 | val AP 0.488 | P 0.40 R 0.66 F1 0.50 (threshold 0.35) | ignored negatives 4/3070 | 57 s
+epoch  7 | loss 0.0514 | val AP 0.533 | P 0.62 R 0.56 F1 0.59 (threshold 0.99) | ignored negatives 11/2993 | 57 s
+epoch  8 | loss 0.0390 | val AP 0.567 | P 0.45 R 0.78 F1 0.57 (threshold 0.39) | ignored negatives 6/3001 | 57 s
+epoch  9 | loss 0.0288 | val AP 0.540 | P 0.44 R 0.75 F1 0.55 (threshold 0.90) | ignored negatives 4/2954 | 58 s
+epoch 10 | loss 0.0291 | val AP 0.498 | P 0.55 R 0.50 F1 0.52 (threshold 0.84) | ignored negatives 5/2998 | 56 s
+epoch 11 | loss 0.0263 | val AP 0.533 | P 0.56 R 0.62 F1 0.59 (threshold 0.69) | ignored negatives 1/2997 | 57 s
+epoch 12 | loss 0.0221 | val AP 0.581 | P 0.69 R 0.56 F1 0.62 (threshold 0.91) | ignored negatives 2/2983 | 56 s
+epoch 13 | loss 0.0180 | val AP 0.584 | P 0.61 R 0.62 F1 0.62 (threshold 0.73) | ignored negatives 2/3023 | 57 s
+epoch 14 | loss 0.0223 | val AP 0.595 | P 0.71 R 0.53 F1 0.61 (threshold 0.80) | ignored negatives 2/3009 | 47 s
+epoch 15 | loss 0.0139 | val AP 0.591 | P 0.61 R 0.59 F1 0.60 (threshold 0.57) | ignored negatives 1/2979 | 38 s
+/home/gabriels/tennis-courts-sao-paulo/scripts/train.py:471: FutureWarning: You are using `torch.load` with `weights_only=False` (the current default value), which uses the default pickle module implicitly. It is possible to construct malicious pickle data which will execute arbitrary code during unpickling (See https://github.com/pytorch/pytorch/blob/main/SECURITY.md#untrusted-models for more details). In a future release, the default value for `weights_only` will be flipped to `True`. This limits the functions that could be executed during unpickling. Arbitrary objects will no longer be allowed to be loaded via this mode unless they are explicitly allowlisted by the user via `torch.serialization.add_safe_globals`. We recommend you start setting `weights_only=True` for any use case where you don't have full control of the loaded file. Please open an issue on GitHub for any issues related to this experimental feature.
+  ckpt = torch.load(run_dir / "best.pt", map_location=device)
+best epoch: 14 | threshold picked on validation: 0.797
+test: AP 0.158 | precision 0.143 | recall 0.342 | F1 0.202 (TP 108, FP 646, FN 208)
+precision is measured against OSM, so it is a lower bound: check the false positives in review_suspect_negatives.jpg
+results in runs/rj2sp/seed1/20261206-215848_resnet18

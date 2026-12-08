@@ -1,0 +1,81 @@
+
+=== [10:27:35] environment
+$ check_env
+python 3.10.6 | Linux-5.15.0-1029-nvidia-x86_64-with-glibc2.35
+  torch 2.5.1+cu121
+  torchvision 0.20.1+cu121
+  numpy 2.2.6
+  polars 2.0.0
+  PIL 12.3.0
+  tqdm 4.70.1
+  CUDA available: True
+--- ok
+
+=== [10:27:39] download sp (resumes where it stopped)
+$ /home/gabriels/tennis-courts-sao-paulo/.venv/bin/python scripts/download_ortofotos.py download --cidade sp
+[2026-12-08 10:27:39] São Paulo | 24071 tiles planejados, 24071 já baixados, 0 na fila | 8 conexões
+[2026-12-08 10:27:39] nada a baixar
+[2026-12-08 10:27:41] índice e mosaico atualizados: 24071 tiles, mosaico_2023_2024.vrt (189440 x 290816 px)
+--- ok
+
+=== [10:27:41] download rj (resumes where it stopped)
+$ /home/gabriels/tennis-courts-sao-paulo/.venv/bin/python scripts/download_ortofotos.py download --cidade rj
+[2026-12-08 10:27:42] Rio de Janeiro | 19128 tiles planejados, 19128 já baixados, 0 na fila | 4 conexões
+[2026-12-08 10:27:42] nada a baixar
+[2026-12-08 10:27:44] índice e mosaico atualizados: 19128 tiles, mosaico_rio_2024.vrt (286720 x 147456 px)
+--- ok
+
+=== [10:27:44] download vinhedo (resumes where it stopped)
+$ /home/gabriels/tennis-courts-sao-paulo/.venv/bin/python scripts/download_ortofotos.py download --cidade vinhedo
+[2026-12-08 10:27:44] Vinhedo | 1359 tiles planejados, 1359 já baixados, 0 na fila | 8 conexões
+[2026-12-08 10:27:44] nada a baixar
+[2026-12-08 10:27:44] índice e mosaico atualizados: 1359 tiles, mosaico_vinhedo_2023_2024.vrt (57344 x 49152 px)
+--- ok
+
+=== [10:27:44] download valinhos (resumes where it stopped)
+$ /home/gabriels/tennis-courts-sao-paulo/.venv/bin/python scripts/download_ortofotos.py download --cidade valinhos
+[2026-12-08 10:27:44] Valinhos | 2465 tiles planejados, 2465 já baixados, 0 na fila | 8 conexões
+[2026-12-08 10:27:44] nada a baixar
+[2026-12-08 10:27:45] índice e mosaico atualizados: 2465 tiles, mosaico_valinhos_2023_2024.vrt (81920 x 69632 px)
+--- ok
+
+=== [10:27:45] download rio_preto (resumes where it stopped)
+$ /home/gabriels/tennis-courts-sao-paulo/.venv/bin/python scripts/download_ortofotos.py download --cidade rio_preto
+[2026-12-08 10:27:45] São José do Rio Preto | 6937 tiles planejados, 6937 já baixados, 0 na fila | 8 conexões
+[2026-12-08 10:27:45] nada a baixar
+[2026-12-08 10:27:45] índice e mosaico atualizados: 6937 tiles, mosaico_rio_preto_2023_2024.vrt (89088 x 133120 px)
+--- ok
+
+=== [10:27:45] train the final model, seed 0
+$ /home/gabriels/tennis-courts-sao-paulo/.venv/bin/python scripts/train.py --model convnext_tiny --img-size 512 --val-cities rio_preto --test-city sp --ignore-neg-above 0.99 --workers 8 --cities rj vinhedo valinhos --seed 0 --out runs/pipeline/20261208-102735-full/models/rj_sp-state_seed0 --limit-tiles 200 --epochs 1
+Tiles com quadra: 211 de 19128
+Labels salvos em: /home/gabriels/tc-smoke/data/rio_ortofotos_2024/indice_tiles.csv_labels
+Tiles com quadra: 32 de 1359
+Labels salvos em: /home/gabriels/tc-smoke/data/vinhedo_ortofotos_2023_2024/indice_tiles.csv_labels
+Tiles com quadra: 23 de 2465
+Labels salvos em: /home/gabriels/tc-smoke/data/valinhos_ortofotos_2023_2024/indice_tiles.csv_labels
+Tiles com quadra: 59 de 6937
+Labels salvos em: /home/gabriels/tc-smoke/data/rio_preto_ortofotos_2023_2024/indice_tiles.csv_labels
+Tiles com quadra: 316 de 24071
+Labels salvos em: /home/gabriels/tc-smoke/data/ortofotos_2023_2024/indice_tiles.csv_labels
+96 tiles were in two neighbouring cities; one copy of each was kept
+               rj: train 19128 (211)
+          vinhedo: train 1263 (31)
+         valinhos: train 2465 (23)
+        rio_preto: val 6937 (59)
+               sp: test 24071 (316)
+train:    200 tiles,   40 with a court (20.0 %)
+  val:    200 tiles,   40 with a court (20.0 %)
+ test:    200 tiles,   40 with a court (20.0 %)
+baseline: always answering 0 is 80.0 % accurate on validation, with recall 0 | device: cuda
+epoch  1 | loss 0.1107 | val AP 0.863 | P 0.77 R 0.85 F1 0.81 (threshold 0.00) | ignored negatives 0/3014 | 183 s
+
+best epoch: 1 | threshold picked on validation: 0.003
+test: AP 0.888 | precision 0.627 | recall 0.925 | F1 0.747 (TP 37, FP 22, FN 3)
+precision is measured against OSM, so it is a lower bound: check the false positives in review_suspect_negatives.jpg
+results in runs/pipeline/20261208-102735-full/models/rj_sp-state_seed0/20261208-102749_convnext_tiny
+--- ok
+
+smoke test (EXTRA_TRAIN_ARGS): review plan skipped
+
+all steps passed | outputs and log in runs/pipeline/20261208-102735-full

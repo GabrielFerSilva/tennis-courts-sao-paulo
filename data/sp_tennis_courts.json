@@ -1,0 +1,8769 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-03T07:48:08Z",
+    "timestamp_areas_base": "2026-12-03T07:28:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 5503548213,
+  "lat": -23.5592308,
+  "lon": -46.7337248,
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "table_tennis"
+  }
+},
+{
+  "type": "node",
+  "id": 5842755722,
+  "lat": -23.4815605,
+  "lon": -46.6265801,
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "name": "Quadra Poliesportiva Coberta",
+    "sport": "soccer;basketball;volleyball;handball;tennis;dodgeball",
+    "surface": "paved"
+  }
+},
+{
+  "type": "node",
+  "id": 5862924527,
+  "lat": -23.6711484,
+  "lon": -46.7309368,
+  "tags": {
+    "access": "private",
+    "leisure": "sports_hall",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "node",
+  "id": 10992599449,
+  "lat": -23.6036221,
+  "lon": -46.6541697,
+  "tags": {
+    "check_date": "2023-06-20",
+    "leisure": "fitness_centre",
+    "name": "Academia de Tênis",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "node",
+  "id": 11252017309,
+  "lat": -23.6137491,
+  "lon": -46.6297949,
+  "tags": {
+    "leisure": "sports_centre",
+    "name": "Winner Tennis",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "node",
+  "id": 11284623648,
+  "lat": -23.5623377,
+  "lon": -46.7250275,
+  "tags": {
+    "indoor": "yes",
+    "leisure": "pitch",
+    "level": "1",
+    "noname": "yes",
+    "sport": "table_tennis"
+  }
+},
+{
+  "type": "node",
+  "id": 11784993835,
+  "lat": -23.6345204,
+  "lon": -46.6787721,
+  "tags": {
+    "addr:city": "São Paulo",
+    "addr:housenumber": "1287",
+    "addr:postcode": "04636-001",
+    "addr:street": "Avenida Professor Vicente Rao",
+    "addr:suburb": "Brooklin",
+    "leisure": "sports_centre",
+    "mobile": "+55 11 96075 1824",
+    "name": "Praiana Beach Sports",
+    "opening_hours": "Mo-Fr 07:00-22:00; Sa 08:00-17:00; Su 09:00-18:00",
+    "phone": "+55 11 5533 3522",
+    "sport": "beachvolleyball;beachtennis;footvolley",
+    "website": "https://www.praianasp.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 11810579772,
+  "lat": -23.6219696,
+  "lon": -46.6465540,
+  "tags": {
+    "addr:city": "São Paulo",
+    "addr:housenumber": "2755",
+    "addr:postcode": "04063-005",
+    "addr:street": "Avenida Indianópolis",
+    "addr:suburb": "Planalto Paulista",
+    "leisure": "sports_centre",
+    "name": "Posto 011 - Esporte & Areia",
+    "opening_hours": "Mo-Fr 06:00-23:00; Sa-Su 08:00-16:00",
+    "sport": "beachtennis;footvolley;beachvolleyball",
+    "website": "https://www.posto011.com.br/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 12139219875,
+  "lat": -23.6219214,
+  "lon": -46.6365963,
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "lit": "yes",
+    "name": "BT Saúde",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "node",
+  "id": 12139219877,
+  "lat": -23.6219239,
+  "lon": -46.6369785,
+  "tags": {
+    "addr:city": "São Paulo",
+    "addr:housenumber": "490",
+    "addr:postcode": "04302-021",
+    "addr:street": "Rua Paracatú",
+    "addr:suburb": "Parque Imperial",
+    "club": "sport",
+    "name": "Itaim Keiko",
+    "sport": "table_tennis"
+  }
+},
+{
+  "type": "node",
+  "id": 13527846101,
+  "lat": -23.5701000,
+  "lon": -46.6534000,
+  "tags": {
+    "addr:city": "São Paulo",
+    "addr:housenumber": "2986",
+    "addr:state": "SP",
+    "addr:street": "Avenida Brigadeiro Luís Antônio",
+    "leisure": "sports_centre",
+    "name": "Arena Beach Jardins",
+    "phone": "+55 11 93093-5494",
+    "sport": "beach_tennis"
+  }
+},
+{
+  "type": "node",
+  "id": 13527846201,
+  "lat": -23.5516000,
+  "lon": -46.5562000,
+  "tags": {
+    "addr:city": "São Paulo",
+    "addr:state": "SP",
+    "addr:street": "Rua São Constâncio",
+    "leisure": "sports_centre",
+    "name": "Arena Ceret Beach Tennis",
+    "phone": "+55 11 94591-3600",
+    "sport": "beach_tennis"
+  }
+},
+{
+  "type": "node",
+  "id": 13527846301,
+  "lat": -23.5189000,
+  "lon": -46.6852000,
+  "tags": {
+    "addr:city": "São Paulo",
+    "addr:housenumber": "440",
+    "addr:state": "SP",
+    "addr:street": "Rua Nicolas Boer",
+    "leisure": "sports_centre",
+    "name": "Arena T.O.",
+    "phone": "+55 11 98503-6645",
+    "sport": "beach_tennis"
+  }
+},
+{
+  "type": "node",
+  "id": 13527846401,
+  "lat": -23.6002000,
+  "lon": -46.7214000,
+  "tags": {
+    "addr:city": "São Paulo",
+    "addr:housenumber": "187",
+    "addr:state": "SP",
+    "addr:street": "Rua Francisco Marcondes Vieira",
+    "leisure": "sports_centre",
+    "name": "Arena Morumbi Beach Sports",
+    "phone": "+55 11 93023-5598",
+    "sport": "beach_tennis"
+  }
+},
+{
+  "type": "node",
+  "id": 13527862901,
+  "lat": -23.6200000,
+  "lon": -46.7015000,
+  "tags": {
+    "addr:city": "São Paulo",
+    "leisure": "pitch",
+    "name": "Arena EZTEC",
+    "sport": "beach_tennis"
+  }
+},
+{
+  "type": "node",
+  "id": 13605514703,
+  "lat": -23.6519798,
+  "lon": -46.6795755,
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "node",
+  "id": 14026446107,
+  "lat": -23.5809935,
+  "lon": -46.6563721,
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "lit": "yes",
+    "name": "Quadras de Tenis 1, 2 e 3",
+    "ref": "cmsp",
+    "source": "pmsp",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 30636430,
+  "center": {
+    "lat": -23.5283524,
+    "lon": -46.7180806
+  },
+  "tags": {
+    "addr:city": "São Paulo",
+    "addr:suburb": "Alto da Lapa",
+    "alt_name": "Centro Educacional e Esportivo Edson Arantes do Nascimento",
+    "leisure": "sports_centre",
+    "name": "Pelezão - Centro Educacional e Esportivo Edson Arantes do Nascimento",
+    "opening_hours": "07:00-22:00",
+    "sport": "swimming;soccer;basketball;tennis;volleyball;beachvolleyball;running"
+  }
+},
+{
+  "type": "way",
+  "id": 125450922,
+  "center": {
+    "lat": -23.5810680,
+    "lon": -46.6554005
+  },
+  "tags": {
+    "addr:city": "São Paulo",
+    "addr:country": "BR",
+    "addr:housenumber": "1589",
+    "addr:postcode": "04005-005",
+    "addr:street": "Rua Abílio Soares",
+    "addr:suburb": "Ibirapuera",
+    "charge": "250",
+    "contact:website": "http://www.circulomilitar.com.br/",
+    "email": "administrativo@circulomilitar.com.br",
+    "fee": "yes",
+    "layer": "-1",
+    "leisure": "sports_centre",
+    "name": "Círculo Militar de São Paulo",
+    "opening_hours": "06:00-23:00",
+    "operator": "Paulo Rogerio Freire",
+    "operator:type": "private",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "sport": "soccer;basketball;multi;swimming;athletics;beachvolleyball;shooting;futsal;pickleball;volleyball;billiards;chess;gymnastics;scuba_diving;table_tennis;yoga",
+    "start_date": "1947-05-24",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 125451241,
+  "center": {
+    "lat": -23.5980015,
+    "lon": -46.6579562
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 125451253,
+  "center": {
+    "lat": -23.5940914,
+    "lon": -46.6510311
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 125451284,
+  "center": {
+    "lat": -23.5940876,
+    "lon": -46.6521503
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 125451287,
+  "center": {
+    "lat": -23.5793594,
+    "lon": -46.6562961
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 125451292,
+  "center": {
+    "lat": -23.5974485,
+    "lon": -46.6576830
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 125451302,
+  "center": {
+    "lat": -23.5978921,
+    "lon": -46.6584360
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 125451303,
+  "center": {
+    "lat": -23.5944679,
+    "lon": -46.6510573
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 125451308,
+  "center": {
+    "lat": -23.5948317,
+    "lon": -46.6510905
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 125451311,
+  "center": {
+    "lat": -23.5985581,
+    "lon": -46.6525180
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 125451324,
+  "center": {
+    "lat": -23.5976033,
+    "lon": -46.6589507
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 125451341,
+  "center": {
+    "lat": -23.5948015,
+    "lon": -46.6527755
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 125451343,
+  "center": {
+    "lat": -23.5976105,
+    "lon": -46.6580244
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 125451373,
+  "center": {
+    "lat": -23.5975052,
+    "lon": -46.6584536
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 125451402,
+  "center": {
+    "lat": -23.5863073,
+    "lon": -46.6523210
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 125451413,
+  "center": {
+    "lat": -23.5945133,
+    "lon": -46.6521857
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 125998700,
+  "center": {
+    "lat": -23.6103336,
+    "lon": -46.6527250
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 131042368,
+  "center": {
+    "lat": -23.6310108,
+    "lon": -46.6886357
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 131042370,
+  "center": {
+    "lat": -23.6302017,
+    "lon": -46.6878312
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 131042372,
+  "center": {
+    "lat": -23.6307254,
+    "lon": -46.6882378
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 143426379,
+  "center": {
+    "lat": -23.6532070,
+    "lon": -46.7527724
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 143426386,
+  "center": {
+    "lat": -23.6535868,
+    "lon": -46.7528657
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 143426393,
+  "center": {
+    "lat": -23.6531900,
+    "lon": -46.7542493
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 143426396,
+  "center": {
+    "lat": -23.6536374,
+    "lon": -46.7542349
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 143426401,
+  "center": {
+    "lat": -23.6532201,
+    "lon": -46.7529998
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 153495132,
+  "center": {
+    "lat": -23.5611766,
+    "lon": -46.7147773
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 153495144,
+  "center": {
+    "lat": -23.5612033,
+    "lon": -46.7145950
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 153495158,
+  "center": {
+    "lat": -23.5612286,
+    "lon": -46.7144218
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 154067477,
+  "center": {
+    "lat": -23.5603255,
+    "lon": -46.7146628
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 154067481,
+  "center": {
+    "lat": -23.5606702,
+    "lon": -46.7147310
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 154067482,
+  "center": {
+    "lat": -23.5599944,
+    "lon": -46.7146041
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 154095868,
+  "center": {
+    "lat": -23.4971479,
+    "lon": -46.4179968
+  },
+  "tags": {
+    "leisure": "pitch",
+    "source": "Bing",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 162154118,
+  "center": {
+    "lat": -23.6372718,
+    "lon": -46.7287233
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 162154120,
+  "center": {
+    "lat": -23.6377215,
+    "lon": -46.7287558
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 162154121,
+  "center": {
+    "lat": -23.6373904,
+    "lon": -46.7288895
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 162154123,
+  "center": {
+    "lat": -23.6376133,
+    "lon": -46.7285631
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 166184349,
+  "center": {
+    "lat": -23.6029843,
+    "lon": -46.7190615
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 211152799,
+  "center": {
+    "lat": -23.6872635,
+    "lon": -46.7105074
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 223205715,
+  "center": {
+    "lat": -23.5652246,
+    "lon": -46.4435831
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 245236209,
+  "center": {
+    "lat": -23.5768301,
+    "lon": -46.6015359
+  },
+  "tags": {
+    "covered": "no",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 245236210,
+  "center": {
+    "lat": -23.5771247,
+    "lon": -46.6015402
+  },
+  "tags": {
+    "covered": "no",
+    "leisure": "pitch",
+    "operator": "Clube Atlético Ypiranga",
+    "sport": "tennis",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 245236211,
+  "center": {
+    "lat": -23.5770766,
+    "lon": -46.6013721
+  },
+  "tags": {
+    "covered": "no",
+    "leisure": "pitch",
+    "operator": "Clube Atlético Ypiranga",
+    "sport": "tennis",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 246054117,
+  "center": {
+    "lat": -23.5766481,
+    "lon": -46.6045299
+  },
+  "tags": {
+    "leisure": "pitch",
+    "operator": "Plaza Mayor Ypiranga",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 249957607,
+  "center": {
+    "lat": -23.6708386,
+    "lon": -46.7312719
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 249957608,
+  "center": {
+    "lat": -23.6724416,
+    "lon": -46.7314054
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 249957609,
+  "center": {
+    "lat": -23.6711518,
+    "lon": -46.7314157
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 249957613,
+  "center": {
+    "lat": -23.6720894,
+    "lon": -46.7315091
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 249957614,
+  "center": {
+    "lat": -23.6716621,
+    "lon": -46.7315520
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 252637922,
+  "center": {
+    "lat": -23.5179274,
+    "lon": -46.6008981
+  },
+  "tags": {
+    "club": "sport",
+    "name": "Benfica",
+    "sport": "soccer;tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 256600154,
+  "center": {
+    "lat": -23.5957815,
+    "lon": -46.7990298
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 256600155,
+  "center": {
+    "lat": -23.5960097,
+    "lon": -46.7998761
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 256600157,
+  "center": {
+    "lat": -23.5956874,
+    "lon": -46.7988807
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 256600158,
+  "center": {
+    "lat": -23.5968542,
+    "lon": -46.7983542
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 256600159,
+  "center": {
+    "lat": -23.5965953,
+    "lon": -46.7987752
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 256600160,
+  "center": {
+    "lat": -23.5969529,
+    "lon": -46.7985034
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 256600161,
+  "center": {
+    "lat": -23.5964966,
+    "lon": -46.7986273
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 256600162,
+  "center": {
+    "lat": -23.5962845,
+    "lon": -46.7990132
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 256600163,
+  "center": {
+    "lat": -23.5961055,
+    "lon": -46.8000167
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 256600164,
+  "center": {
+    "lat": -23.5961921,
+    "lon": -46.7988756
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 256600165,
+  "center": {
+    "lat": -23.5963355,
+    "lon": -46.7985322
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 256600166,
+  "center": {
+    "lat": -23.5959841,
+    "lon": -46.7993289
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 256600167,
+  "center": {
+    "lat": -23.5960655,
+    "lon": -46.7987093
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 256600168,
+  "center": {
+    "lat": -23.5958945,
+    "lon": -46.7991844
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 280176261,
+  "center": {
+    "lat": -23.5803027,
+    "lon": -46.6998654
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 280176262,
+  "center": {
+    "lat": -23.5803787,
+    "lon": -46.7000187
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 280176263,
+  "center": {
+    "lat": -23.5804510,
+    "lon": -46.7001697
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 291684809,
+  "center": {
+    "lat": -23.5588998,
+    "lon": -46.5543027
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 291684811,
+  "center": {
+    "lat": -23.5595075,
+    "lon": -46.5540886
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 291684820,
+  "center": {
+    "lat": -23.5591197,
+    "lon": -46.5539246
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 291684827,
+  "center": {
+    "lat": -23.5592061,
+    "lon": -46.5541896
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 291696602,
+  "center": {
+    "lat": -23.5575988,
+    "lon": -46.5581717
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 291696603,
+  "center": {
+    "lat": -23.5573471,
+    "lon": -46.5584507
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 296121510,
+  "center": {
+    "lat": -23.4805405,
+    "lon": -46.6417507
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 296121513,
+  "center": {
+    "lat": -23.4804065,
+    "lon": -46.6418233
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 315934780,
+  "center": {
+    "lat": -23.5749701,
+    "lon": -46.5890940
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 315934781,
+  "center": {
+    "lat": -23.5749507,
+    "lon": -46.5889351
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 315934782,
+  "center": {
+    "lat": -23.5749364,
+    "lon": -46.5887823
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 315934783,
+  "center": {
+    "lat": -23.5749182,
+    "lon": -46.5886259
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 317517530,
+  "center": {
+    "lat": -23.5277835,
+    "lon": -46.7190065
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 317517531,
+  "center": {
+    "lat": -23.5278330,
+    "lon": -46.7188575
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 322582930,
+  "center": {
+    "lat": -23.5168671,
+    "lon": -46.6213722
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 328682520,
+  "center": {
+    "lat": -23.5271804,
+    "lon": -46.6799163
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 328682521,
+  "center": {
+    "lat": -23.5270182,
+    "lon": -46.6798922
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 328682522,
+  "center": {
+    "lat": -23.5268576,
+    "lon": -46.6798682
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 377293456,
+  "center": {
+    "lat": -23.5957589,
+    "lon": -46.6393887
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 383769720,
+  "center": {
+    "lat": -23.5174334,
+    "lon": -46.6315644
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 390765566,
+  "center": {
+    "lat": -23.5464233,
+    "lon": -46.4370119
+  },
+  "tags": {
+    "leisure": "pitch",
+    "name": "JB",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 393284894,
+  "center": {
+    "lat": -23.5174643,
+    "lon": -46.6317245
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 393284895,
+  "center": {
+    "lat": -23.5174035,
+    "lon": -46.6314095
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 396950065,
+  "center": {
+    "lat": -23.4865668,
+    "lon": -46.6306548
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 414185288,
+  "center": {
+    "lat": -23.5478601,
+    "lon": -46.7202761
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 414185289,
+  "center": {
+    "lat": -23.5477310,
+    "lon": -46.7200078
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 414185290,
+  "center": {
+    "lat": -23.5472945,
+    "lon": -46.7201607
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 414185291,
+  "center": {
+    "lat": -23.5473648,
+    "lon": -46.7191653
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 414185292,
+  "center": {
+    "lat": -23.5471987,
+    "lon": -46.7184510
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 414185293,
+  "center": {
+    "lat": -23.5472258,
+    "lon": -46.7182710
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418359812,
+  "center": {
+    "lat": -23.5677538,
+    "lon": -46.6693035
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418359814,
+  "center": {
+    "lat": -23.5678220,
+    "lon": -46.6679532
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418359816,
+  "center": {
+    "lat": -23.5675212,
+    "lon": -46.6695616
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418359817,
+  "center": {
+    "lat": -23.5678671,
+    "lon": -46.6694232
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418359818,
+  "center": {
+    "lat": -23.5676338,
+    "lon": -46.6696829
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418359821,
+  "center": {
+    "lat": -23.5670463,
+    "lon": -46.6688161
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418359822,
+  "center": {
+    "lat": -23.5675308,
+    "lon": -46.6683386
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418359823,
+  "center": {
+    "lat": -23.5669234,
+    "lon": -46.6689855
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418359824,
+  "center": {
+    "lat": -23.5675333,
+    "lon": -46.6685283
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418359825,
+  "center": {
+    "lat": -23.5676494,
+    "lon": -46.6681365
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418359826,
+  "center": {
+    "lat": -23.5671886,
+    "lon": -46.6686586
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418361393,
+  "center": {
+    "lat": -23.5730989,
+    "lon": -46.6700345
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418361394,
+  "center": {
+    "lat": -23.5731131,
+    "lon": -46.6698664
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418361395,
+  "center": {
+    "lat": -23.5733551,
+    "lon": -46.6706224
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418361396,
+  "center": {
+    "lat": -23.5729670,
+    "lon": -46.6693506
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418361397,
+  "center": {
+    "lat": -23.5731986,
+    "lon": -46.6704183
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418361398,
+  "center": {
+    "lat": -23.5729665,
+    "lon": -46.6695231
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418361399,
+  "center": {
+    "lat": -23.5738561,
+    "lon": -46.6709362
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418361400,
+  "center": {
+    "lat": -23.5731072,
+    "lon": -46.6702194
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 418361401,
+  "center": {
+    "lat": -23.5731166,
+    "lon": -46.6696983
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 420429196,
+  "center": {
+    "lat": -23.5509388,
+    "lon": -46.6512823
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 420429197,
+  "center": {
+    "lat": -23.5500861,
+    "lon": -46.6518013
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 420429199,
+  "center": {
+    "lat": -23.5508929,
+    "lon": -46.6515972
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 420429200,
+  "center": {
+    "lat": -23.5509425,
+    "lon": -46.6511206
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 420429202,
+  "center": {
+    "lat": -23.5501643,
+    "lon": -46.6519583
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 420429205,
+  "center": {
+    "lat": -23.5505244,
+    "lon": -46.6515116
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 420429210,
+  "center": {
+    "lat": -23.5509172,
+    "lon": -46.6514352
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 420429213,
+  "center": {
+    "lat": -23.5509590,
+    "lon": -46.6509664
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 420429216,
+  "center": {
+    "lat": -23.5505533,
+    "lon": -46.6513293
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 420429220,
+  "center": {
+    "lat": -23.5497265,
+    "lon": -46.6520547
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 420433466,
+  "center": {
+    "lat": -23.5512918,
+    "lon": -46.6517140
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 420433467,
+  "center": {
+    "lat": -23.5513445,
+    "lon": -46.6518476
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 420931967,
+  "center": {
+    "lat": -23.5500432,
+    "lon": -46.6640578
+  },
+  "tags": {
+    "addr:city": "São Paulo",
+    "addr:housenumber": "240;256",
+    "addr:postcode": "01246-020",
+    "addr:street": "Rua Capivari",
+    "addr:suburb": "Pacaembu",
+    "building": "sports_hall",
+    "building:levels": "4",
+    "covered": "yes",
+    "fee": "yes",
+    "height": "18.555",
+    "leisure": "sports_hall",
+    "lit": "yes",
+    "name": "Centro de Tênis Mercado Livre",
+    "official_name": "Quadra de Tênis de Saibro",
+    "old_operator": "Prefeitura de São Paulo",
+    "old_operator:type": "government",
+    "operator": "Allegra Pacaembu",
+    "operator:type": "private",
+    "owner": "Prefeitura de São Paulo",
+    "ownership": "municipal",
+    "roof:colour": "grey",
+    "roof:shape": "gabled",
+    "sport": "tennis",
+    "surface": "clay",
+    "surface:note": "clay_court"
+  }
+},
+{
+  "type": "way",
+  "id": 420950232,
+  "center": {
+    "lat": -23.5500586,
+    "lon": -46.6643672
+  },
+  "tags": {
+    "addr:city": "São Paulo",
+    "addr:housenumber": "240;256",
+    "addr:postcode": "01246-020",
+    "addr:street": "Rua Capivari",
+    "addr:suburb": "Pacaembu",
+    "covered": "no",
+    "fee": "yes",
+    "leisure": "pitch",
+    "lit": "yes",
+    "name": "Centro de Tênis Mercado Livre",
+    "official_name": "Quadra Rápida de Tênis",
+    "old_operator": "Prefeitura de São Paulo",
+    "old_operator:type": "government",
+    "operator": "Allegra Pacaembu",
+    "operator:type": "private",
+    "owner": "Prefeitura de São Paulo",
+    "ownership": "municipal",
+    "sport": "tennis",
+    "surface": "asphalt",
+    "surface:note": "hard_court"
+  }
+},
+{
+  "type": "way",
+  "id": 422975428,
+  "center": {
+    "lat": -23.5603475,
+    "lon": -46.7145177
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 422975429,
+  "center": {
+    "lat": -23.5606931,
+    "lon": -46.7145804
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 422975430,
+  "center": {
+    "lat": -23.5600142,
+    "lon": -46.7144628
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 428747063,
+  "center": {
+    "lat": -23.5936804,
+    "lon": -46.6493186
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 428747064,
+  "center": {
+    "lat": -23.5935349,
+    "lon": -46.6492850
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 428749694,
+  "center": {
+    "lat": -23.5958967,
+    "lon": -46.6394010
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 431428643,
+  "center": {
+    "lat": -23.5700163,
+    "lon": -46.6368906
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 431467660,
+  "center": {
+    "lat": -23.5698423,
+    "lon": -46.6291465
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 431467675,
+  "center": {
+    "lat": -23.5694891,
+    "lon": -46.6287875
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 432819959,
+  "center": {
+    "lat": -23.5974979,
+    "lon": -46.6582628
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 432819960,
+  "center": {
+    "lat": -23.5976132,
+    "lon": -46.6578535
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 432819961,
+  "center": {
+    "lat": -23.5979987,
+    "lon": -46.6577782
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 432819962,
+  "center": {
+    "lat": -23.5978817,
+    "lon": -46.6582626
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 432819963,
+  "center": {
+    "lat": -23.5976382,
+    "lon": -46.6587899
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 432923002,
+  "center": {
+    "lat": -23.6103660,
+    "lon": -46.6525441
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 432923003,
+  "center": {
+    "lat": -23.6103898,
+    "lon": -46.6523811
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 438076334,
+  "center": {
+    "lat": -23.6289780,
+    "lon": -46.5939786
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 438281019,
+  "center": {
+    "lat": -23.5202436,
+    "lon": -46.6274444
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 438283032,
+  "center": {
+    "lat": -23.5269572,
+    "lon": -46.6230106
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 438283033,
+  "center": {
+    "lat": -23.5268519,
+    "lon": -46.6228448
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 438286040,
+  "center": {
+    "lat": -23.5251942,
+    "lon": -46.5637531
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 438286041,
+  "center": {
+    "lat": -23.5255175,
+    "lon": -46.5636887
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 438286042,
+  "center": {
+    "lat": -23.5250932,
+    "lon": -46.5634186
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 438286044,
+  "center": {
+    "lat": -23.5251584,
+    "lon": -46.5635748
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 438286045,
+  "center": {
+    "lat": -23.5259304,
+    "lon": -46.5640142
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 438286046,
+  "center": {
+    "lat": -23.5254636,
+    "lon": -46.5635136
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 438286047,
+  "center": {
+    "lat": -23.5253931,
+    "lon": -46.5633519
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 439083325,
+  "center": {
+    "lat": -23.6013478,
+    "lon": -46.7056066
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "gravel"
+  }
+},
+{
+  "type": "way",
+  "id": 439083326,
+  "center": {
+    "lat": -23.6016657,
+    "lon": -46.7055534
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "gravel"
+  }
+},
+{
+  "type": "way",
+  "id": 439083327,
+  "center": {
+    "lat": -23.6013235,
+    "lon": -46.7054355
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "gravel"
+  }
+},
+{
+  "type": "way",
+  "id": 439083328,
+  "center": {
+    "lat": -23.6016411,
+    "lon": -46.7053815
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "gravel"
+  }
+},
+{
+  "type": "way",
+  "id": 439083329,
+  "center": {
+    "lat": -23.6019835,
+    "lon": -46.7053023
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "gravel"
+  }
+},
+{
+  "type": "way",
+  "id": 439083330,
+  "center": {
+    "lat": -23.6020258,
+    "lon": -46.7055012
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 439083331,
+  "center": {
+    "lat": -23.6023552,
+    "lon": -46.7052219
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 439493578,
+  "center": {
+    "lat": -23.6001116,
+    "lon": -46.7058153
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "gravel"
+  }
+},
+{
+  "type": "way",
+  "id": 439493581,
+  "center": {
+    "lat": -23.6000934,
+    "lon": -46.7056372
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "gravel"
+  }
+},
+{
+  "type": "way",
+  "id": 439493583,
+  "center": {
+    "lat": -23.5998034,
+    "lon": -46.7058538
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "gravel"
+  }
+},
+{
+  "type": "way",
+  "id": 439493585,
+  "center": {
+    "lat": -23.5997836,
+    "lon": -46.7056697
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "gravel"
+  }
+},
+{
+  "type": "way",
+  "id": 440803227,
+  "center": {
+    "lat": -23.6108019,
+    "lon": -46.7270644
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 445180026,
+  "center": {
+    "lat": -23.5824852,
+    "lon": -46.4724619
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 445180027,
+  "center": {
+    "lat": -23.5823382,
+    "lon": -46.4726809
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 445180028,
+  "center": {
+    "lat": -23.5821211,
+    "lon": -46.4729504
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 450156475,
+  "center": {
+    "lat": -23.5769748,
+    "lon": -46.6820347
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "tartan"
+  }
+},
+{
+  "type": "way",
+  "id": 450158748,
+  "center": {
+    "lat": -23.5733497,
+    "lon": -46.6910876
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 450166068,
+  "center": {
+    "lat": -23.5839440,
+    "lon": -46.6904033
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 451647319,
+  "center": {
+    "lat": -23.5191429,
+    "lon": -46.7380931
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 451647324,
+  "center": {
+    "lat": -23.5124980,
+    "lon": -46.6436106
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 451674761,
+  "center": {
+    "lat": -23.5210994,
+    "lon": -46.6283049
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 461279417,
+  "center": {
+    "lat": -23.4813472,
+    "lon": -46.6264493
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "name": "Quadra Poliesportiva Descoberta",
+    "sport": "soccer;volleyball;handball;tennis",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 461441184,
+  "center": {
+    "lat": -23.5170209,
+    "lon": -46.6341659
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 461441185,
+  "center": {
+    "lat": -23.5169476,
+    "lon": -46.6340263
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 461441186,
+  "center": {
+    "lat": -23.5168413,
+    "lon": -46.6338192
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 461441187,
+  "center": {
+    "lat": -23.5167585,
+    "lon": -46.6336688
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 461441188,
+  "center": {
+    "lat": -23.5166810,
+    "lon": -46.6335281
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 461441189,
+  "center": {
+    "lat": -23.5165756,
+    "lon": -46.6332670
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 461488618,
+  "center": {
+    "lat": -23.5214807,
+    "lon": -46.6315940
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 461488619,
+  "center": {
+    "lat": -23.5214177,
+    "lon": -46.6320146
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 461870394,
+  "center": {
+    "lat": -23.6202847,
+    "lon": -46.7593889
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 461894894,
+  "center": {
+    "lat": -23.6133347,
+    "lon": -46.7549790
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 461894895,
+  "center": {
+    "lat": -23.6136002,
+    "lon": -46.7550099
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 464388751,
+  "center": {
+    "lat": -23.5332710,
+    "lon": -46.5917245
+  },
+  "tags": {
+    "height": "6.239",
+    "leisure": "pitch",
+    "source": "pmsp",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 464540858,
+  "center": {
+    "lat": -23.6239780,
+    "lon": -46.6452307
+  },
+  "tags": {
+    "access": "customers",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 464540859,
+  "center": {
+    "lat": -23.6239166,
+    "lon": -46.6450598
+  },
+  "tags": {
+    "access": "customers",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 464540860,
+  "center": {
+    "lat": -23.6235817,
+    "lon": -46.6451953
+  },
+  "tags": {
+    "access": "customers",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 464540861,
+  "center": {
+    "lat": -23.6236467,
+    "lon": -46.6453766
+  },
+  "tags": {
+    "access": "customers",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 464540862,
+  "center": {
+    "lat": -23.6237501,
+    "lon": -46.6456090
+  },
+  "tags": {
+    "access": "customers",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 464540863,
+  "center": {
+    "lat": -23.6238083,
+    "lon": -46.6457699
+  },
+  "tags": {
+    "access": "customers",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 467692860,
+  "center": {
+    "lat": -23.5740593,
+    "lon": -46.6055299
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "tartan"
+  }
+},
+{
+  "type": "way",
+  "id": 473684640,
+  "center": {
+    "lat": -23.6343825,
+    "lon": -46.7339182
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 477216501,
+  "center": {
+    "lat": -23.5652520,
+    "lon": -46.4437889
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 481431211,
+  "center": {
+    "lat": -23.4343656,
+    "lon": -46.7961041
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 481431212,
+  "center": {
+    "lat": -23.4347433,
+    "lon": -46.7966835
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 482753854,
+  "center": {
+    "lat": -23.6776496,
+    "lon": -46.7900469
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 484765121,
+  "center": {
+    "lat": -23.6660021,
+    "lon": -46.7812392
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 484765122,
+  "center": {
+    "lat": -23.6657348,
+    "lon": -46.7816696
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 487685242,
+  "center": {
+    "lat": -23.6325612,
+    "lon": -46.7082094
+  },
+  "tags": {
+    "access": "customers",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 490455579,
+  "center": {
+    "lat": -23.4588926,
+    "lon": -46.5873778
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 490455580,
+  "center": {
+    "lat": -23.4588488,
+    "lon": -46.5875628
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 490932713,
+  "center": {
+    "lat": -23.4951704,
+    "lon": -46.6367050
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 491005025,
+  "center": {
+    "lat": -23.5069399,
+    "lon": -46.6186560
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 491005027,
+  "center": {
+    "lat": -23.5068796,
+    "lon": -46.6183332
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 491434954,
+  "center": {
+    "lat": -23.6820924,
+    "lon": -46.7179007
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 492172930,
+  "center": {
+    "lat": -23.4974074,
+    "lon": -46.4186590
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 495250558,
+  "center": {
+    "lat": -23.5731468,
+    "lon": -46.6388084
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 495250561,
+  "center": {
+    "lat": -23.5727954,
+    "lon": -46.6387589
+  },
+  "tags": {
+    "layer": "1",
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 495250562,
+  "center": {
+    "lat": -23.5731180,
+    "lon": -46.6383479
+  },
+  "tags": {
+    "addr:city": "São Paulo",
+    "addr:housenumber": "285",
+    "addr:postcode": "01533-020",
+    "addr:street": "Rua Gualaxos",
+    "addr:suburb": "Paraíso",
+    "club": "sport",
+    "contact:phone": "+55 11 3252-5250",
+    "name": "Tênis Clube Paulista",
+    "sport": "basketball;soccer;dance;karate;ninjutsu;roller;tennis;volleyball;squash;gym;fight;table_tennis;boxing;judo",
+    "website": "https://tenisclubepaulista.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 500732245,
+  "center": {
+    "lat": -23.5164542,
+    "lon": -46.6325607
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 500732247,
+  "center": {
+    "lat": -23.5164776,
+    "lon": -46.6327266
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 500732249,
+  "center": {
+    "lat": -23.5165011,
+    "lon": -46.6328927
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 500732251,
+  "center": {
+    "lat": -23.5165432,
+    "lon": -46.6331022
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 505702468,
+  "center": {
+    "lat": -23.6554312,
+    "lon": -46.7112692
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 519785727,
+  "center": {
+    "lat": -23.5366997,
+    "lon": -46.6733401
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 520076118,
+  "center": {
+    "lat": -23.5461226,
+    "lon": -46.7180691
+  },
+  "tags": {
+    "leisure": "pitch",
+    "source": "pmsp",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 520084106,
+  "center": {
+    "lat": -23.5497274,
+    "lon": -46.7126053
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "tartan"
+  }
+},
+{
+  "type": "way",
+  "id": 520140467,
+  "center": {
+    "lat": -23.5766504,
+    "lon": -46.6822748
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 521409020,
+  "center": {
+    "lat": -23.5809920,
+    "lon": -46.6563676
+  },
+  "tags": {
+    "building": "sports_hall",
+    "height": "10.242",
+    "leisure": "sports_hall",
+    "source": "pmsp",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 521409545,
+  "center": {
+    "lat": -23.5799765,
+    "lon": -46.6538373
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "tartan"
+  }
+},
+{
+  "type": "way",
+  "id": 521413025,
+  "center": {
+    "lat": -23.5869449,
+    "lon": -46.6666215
+  },
+  "tags": {
+    "access": "customers",
+    "addr:city": "São Paulo",
+    "addr:housenumber": "8",
+    "addr:postcode": "04507-080",
+    "addr:street": "Praça Jacintho Moreira Cabral",
+    "addr:suburb": "Vila Nova Conceição",
+    "leisure": "pitch",
+    "lit": "yes",
+    "name": "Vila Nova Tennis",
+    "source": "pmsp",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 538117483,
+  "center": {
+    "lat": -23.6035928,
+    "lon": -46.7198745
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 538117484,
+  "center": {
+    "lat": -23.6032596,
+    "lon": -46.7199162
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 538117485,
+  "center": {
+    "lat": -23.6032483,
+    "lon": -46.7196984
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 538117486,
+  "center": {
+    "lat": -23.6032290,
+    "lon": -46.7195311
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 538117487,
+  "center": {
+    "lat": -23.6033783,
+    "lon": -46.7192244
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 538117488,
+  "center": {
+    "lat": -23.6033561,
+    "lon": -46.7190438
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 539906651,
+  "center": {
+    "lat": -23.6035086,
+    "lon": -46.6864302
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 539906652,
+  "center": {
+    "lat": -23.6037285,
+    "lon": -46.6861580
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 539906653,
+  "center": {
+    "lat": -23.6036521,
+    "lon": -46.6865660
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 541771778,
+  "center": {
+    "lat": -23.7759188,
+    "lon": -46.7048206
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 543916161,
+  "center": {
+    "lat": -23.4595797,
+    "lon": -46.5883788
+  },
+  "tags": {
+    "addr:city": "São Paulo",
+    "addr:housenumber": "376",
+    "addr:postcode": "02317-180",
+    "addr:street": "Rua Doutor José Camargo Aranha",
+    "addr:suburb": "Jardim Guapira",
+    "club": "sport",
+    "name": "Clube de Campo Associação Atlética Guapira",
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "sport": "soccer;tennis;multi;swimming;volleyball;basketball;athletics;running"
+  }
+},
+{
+  "type": "way",
+  "id": 547321465,
+  "center": {
+    "lat": -23.6426682,
+    "lon": -46.7013756
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 547321467,
+  "center": {
+    "lat": -23.6426082,
+    "lon": -46.7012305
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 547321469,
+  "center": {
+    "lat": -23.6428536,
+    "lon": -46.7012865
+  },
+  "tags": {
+    "addr:city": "São Paulo",
+    "addr:housenumber": "437",
+    "addr:postcode": "04722-000",
+    "addr:street": "Rua Alves Pontual",
+    "addr:suburb": "Santo Amaro",
+    "amenity": "school",
+    "leisure": "sports_centre",
+    "name": "David's Tennis School",
+    "phone": "+55 11 5686 6848",
+    "school": "sport",
+    "sport": "tennis",
+    "website": "http://www.davidstennis.com.br/"
+  }
+},
+{
+  "type": "way",
+  "id": 548718159,
+  "center": {
+    "lat": -23.5630437,
+    "lon": -46.5697888
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "soccer;basketball;volleyball;tennis;handball",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 556649377,
+  "center": {
+    "lat": -23.4973611,
+    "lon": -46.6456668
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 556649378,
+  "center": {
+    "lat": -23.4973243,
+    "lon": -46.6455092
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 556649379,
+  "center": {
+    "lat": -23.4975635,
+    "lon": -46.6455234
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 557507939,
+  "center": {
+    "lat": -23.5814272,
+    "lon": -46.6554658
+  },
+  "tags": {
+    "access": "customers",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 557507940,
+  "center": {
+    "lat": -23.5813489,
+    "lon": -46.6553139
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 580264520,
+  "center": {
+    "lat": -23.5214439,
+    "lon": -46.6318398
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 580264521,
+  "center": {
+    "lat": -23.5215069,
+    "lon": -46.6314184
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 580266724,
+  "center": {
+    "lat": -23.5223217,
+    "lon": -46.6273391
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 604045025,
+  "center": {
+    "lat": -23.5942825,
+    "lon": -46.8014773
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 604045026,
+  "center": {
+    "lat": -23.5943781,
+    "lon": -46.8013296
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 620557295,
+  "center": {
+    "lat": -23.6715216,
+    "lon": -46.7311699
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 620557297,
+  "center": {
+    "lat": -23.6726040,
+    "lon": -46.7313726
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 620557299,
+  "center": {
+    "lat": -23.6722624,
+    "lon": -46.7314785
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 620557302,
+  "center": {
+    "lat": -23.6718296,
+    "lon": -46.7315584
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 620557304,
+  "center": {
+    "lat": -23.6713069,
+    "lon": -46.7314910
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 620557307,
+  "center": {
+    "lat": -23.6709853,
+    "lon": -46.7313371
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 625688219,
+  "center": {
+    "lat": -23.6784125,
+    "lon": -46.7139089
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 625689118,
+  "center": {
+    "lat": -23.7141891,
+    "lon": -46.7050061
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 638017807,
+  "center": {
+    "lat": -23.6331634,
+    "lon": -46.7365240
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 638017808,
+  "center": {
+    "lat": -23.6331756,
+    "lon": -46.7363702
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 649753506,
+  "center": {
+    "lat": -23.5373573,
+    "lon": -46.7587884
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 649753508,
+  "center": {
+    "lat": -23.5376968,
+    "lon": -46.7586979
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 649753510,
+  "center": {
+    "lat": -23.5373209,
+    "lon": -46.7586053
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 649753512,
+  "center": {
+    "lat": -23.5376580,
+    "lon": -46.7585228
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 665388831,
+  "center": {
+    "lat": -23.5872460,
+    "lon": -46.6961690
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 665395645,
+  "center": {
+    "lat": -23.6785826,
+    "lon": -46.7137091
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 670701467,
+  "center": {
+    "lat": -23.9084194,
+    "lon": -46.7031051
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 673074730,
+  "center": {
+    "lat": -23.5151362,
+    "lon": -46.7139057
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 679624843,
+  "center": {
+    "lat": -23.6575515,
+    "lon": -46.6803314
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 681375019,
+  "center": {
+    "lat": -23.6152281,
+    "lon": -46.7370169
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 683797624,
+  "center": {
+    "lat": -23.5173877,
+    "lon": -46.6643203
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 683801188,
+  "center": {
+    "lat": -23.5502247,
+    "lon": -46.7185605
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 683801191,
+  "center": {
+    "lat": -23.5503823,
+    "lon": -46.7191168
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 683803330,
+  "center": {
+    "lat": -23.5496239,
+    "lon": -46.7203128
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 683803332,
+  "center": {
+    "lat": -23.5498727,
+    "lon": -46.7199924
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 683803337,
+  "center": {
+    "lat": -23.5524699,
+    "lon": -46.7207472
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 683803339,
+  "center": {
+    "lat": -23.5525052,
+    "lon": -46.7199135
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 683965553,
+  "center": {
+    "lat": -23.4292898,
+    "lon": -46.7898653
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 685155094,
+  "center": {
+    "lat": -23.6343129,
+    "lon": -46.7251514
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 689459861,
+  "center": {
+    "lat": -23.5268804,
+    "lon": -46.7191852
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 689459862,
+  "center": {
+    "lat": -23.5269302,
+    "lon": -46.7189666
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 689815941,
+  "center": {
+    "lat": -23.5280999,
+    "lon": -46.7197487
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 689815946,
+  "center": {
+    "lat": -23.5270187,
+    "lon": -46.7187981
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 697850910,
+  "center": {
+    "lat": -23.4839997,
+    "lon": -46.6941323
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 718147093,
+  "center": {
+    "lat": -23.5041740,
+    "lon": -46.6386450
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 720357320,
+  "center": {
+    "lat": -23.6294691,
+    "lon": -46.5842293
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 720958962,
+  "center": {
+    "lat": -23.5963960,
+    "lon": -46.6078663
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 720958963,
+  "center": {
+    "lat": -23.5964083,
+    "lon": -46.6080084
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 720958964,
+  "center": {
+    "lat": -23.5960747,
+    "lon": -46.6078985
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 720958965,
+  "center": {
+    "lat": -23.5960832,
+    "lon": -46.6080432
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 721715869,
+  "center": {
+    "lat": -23.5523105,
+    "lon": -46.7164555
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 721715870,
+  "center": {
+    "lat": -23.5522471,
+    "lon": -46.7165842
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 721715871,
+  "center": {
+    "lat": -23.5526135,
+    "lon": -46.7166323
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 721715872,
+  "center": {
+    "lat": -23.5525483,
+    "lon": -46.7167646
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 722946588,
+  "center": {
+    "lat": -23.5230600,
+    "lon": -46.6184731
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 722946589,
+  "center": {
+    "lat": -23.5229420,
+    "lon": -46.6184576
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 722946590,
+  "center": {
+    "lat": -23.5231787,
+    "lon": -46.6191215
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 722946591,
+  "center": {
+    "lat": -23.5229118,
+    "lon": -46.6188506
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 722946592,
+  "center": {
+    "lat": -23.5228836,
+    "lon": -46.6190229
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 722946593,
+  "center": {
+    "lat": -23.5229214,
+    "lon": -46.6192481
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 725190560,
+  "center": {
+    "lat": -23.5462786,
+    "lon": -46.7179998
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 725190562,
+  "center": {
+    "lat": -23.5478247,
+    "lon": -46.7182951
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 729398748,
+  "center": {
+    "lat": -23.4909754,
+    "lon": -46.5073690
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 736811076,
+  "center": {
+    "lat": -23.5426292,
+    "lon": -46.6278183
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 736830738,
+  "center": {
+    "lat": -23.5910091,
+    "lon": -46.6233159
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 741397662,
+  "center": {
+    "lat": -23.5497359,
+    "lon": -46.5465731
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 742885825,
+  "center": {
+    "lat": -23.5488353,
+    "lon": -46.5557601
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 749306035,
+  "center": {
+    "lat": -23.5109580,
+    "lon": -46.6634681
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "basketball;tennis;futsal"
+  }
+},
+{
+  "type": "way",
+  "id": 749306036,
+  "center": {
+    "lat": -23.5111890,
+    "lon": -46.6635401
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "basketball;tennis;futsal"
+  }
+},
+{
+  "type": "way",
+  "id": 749306039,
+  "center": {
+    "lat": -23.5113809,
+    "lon": -46.6643959
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "futsal;tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 754033859,
+  "center": {
+    "lat": -23.5440116,
+    "lon": -46.5664527
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 770423948,
+  "center": {
+    "lat": -23.5643364,
+    "lon": -46.6562773
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 776743077,
+  "center": {
+    "lat": -23.6860045,
+    "lon": -46.7445168
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 783479719,
+  "center": {
+    "lat": -23.6372553,
+    "lon": -46.6883378
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 783482918,
+  "center": {
+    "lat": -23.6213396,
+    "lon": -46.7303704
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 783486533,
+  "center": {
+    "lat": -23.6109946,
+    "lon": -46.7261745
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 783486534,
+  "center": {
+    "lat": -23.6111480,
+    "lon": -46.7262044
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 790565010,
+  "center": {
+    "lat": -23.6528604,
+    "lon": -46.6044810
+  },
+  "tags": {
+    "leisure": "pitch",
+    "name": "Quadra Santa Tereza",
+    "sport": "soccer;tennis;basketball;multi"
+  }
+},
+{
+  "type": "way",
+  "id": 798411314,
+  "center": {
+    "lat": -23.5977281,
+    "lon": -46.6451280
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 818512550,
+  "center": {
+    "lat": -23.5680150,
+    "lon": -46.7000470
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 818512551,
+  "center": {
+    "lat": -23.5681769,
+    "lon": -46.7000297
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 822365147,
+  "center": {
+    "lat": -23.6220630,
+    "lon": -46.6184588
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 833660711,
+  "center": {
+    "lat": -23.6958171,
+    "lon": -46.7430483
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 833660712,
+  "center": {
+    "lat": -23.6960890,
+    "lon": -46.7427078
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 845413899,
+  "center": {
+    "lat": -23.4944793,
+    "lon": -46.6147900
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 846127946,
+  "center": {
+    "lat": -23.5090631,
+    "lon": -46.6502580
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 873201769,
+  "center": {
+    "lat": -23.4902015,
+    "lon": -46.6069113
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 888902685,
+  "center": {
+    "lat": -23.4968034,
+    "lon": -46.6298702
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 893663304,
+  "center": {
+    "lat": -23.4880857,
+    "lon": -46.6265445
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 907035169,
+  "center": {
+    "lat": -23.5701985,
+    "lon": -46.7469611
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "acrylic"
+  }
+},
+{
+  "type": "way",
+  "id": 908428322,
+  "center": {
+    "lat": -23.5673802,
+    "lon": -46.7426147
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 909469222,
+  "center": {
+    "lat": -23.5553967,
+    "lon": -46.7387067
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 915085924,
+  "center": {
+    "lat": -23.6484698,
+    "lon": -46.6699435
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 936361232,
+  "center": {
+    "lat": -23.5961697,
+    "lon": -46.5783664
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 960592115,
+  "center": {
+    "lat": -23.5959275,
+    "lon": -46.6711728
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 960829682,
+  "center": {
+    "lat": -23.4922429,
+    "lon": -46.6344725
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 961617321,
+  "center": {
+    "lat": -23.5146917,
+    "lon": -46.5647805
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 971998619,
+  "center": {
+    "lat": -23.5198179,
+    "lon": -46.5575245
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 971998620,
+  "center": {
+    "lat": -23.5197517,
+    "lon": -46.5573586
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 978453958,
+  "center": {
+    "lat": -23.4837005,
+    "lon": -46.5666434
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 991348721,
+  "center": {
+    "lat": -23.5921667,
+    "lon": -46.6165078
+  },
+  "tags": {
+    "leisure": "pitch",
+    "name": "Big Ball Tênis",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 991348722,
+  "center": {
+    "lat": -23.5921545,
+    "lon": -46.6163055
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 991348723,
+  "center": {
+    "lat": -23.5922415,
+    "lon": -46.6161636
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 996496185,
+  "center": {
+    "lat": -23.6514837,
+    "lon": -46.6315228
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 996496186,
+  "center": {
+    "lat": -23.6515286,
+    "lon": -46.6313424
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1010037075,
+  "center": {
+    "lat": -23.4577090,
+    "lon": -46.6259296
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1033818700,
+  "center": {
+    "lat": -23.4989897,
+    "lon": -46.6482571
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1050028916,
+  "center": {
+    "lat": -23.5293405,
+    "lon": -46.7315386
+  },
+  "tags": {
+    "layer": "4",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1051353697,
+  "center": {
+    "lat": -23.5282769,
+    "lon": -46.7429632
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1051379792,
+  "center": {
+    "lat": -23.5195923,
+    "lon": -46.7270087
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1052344478,
+  "center": {
+    "lat": -23.6696324,
+    "lon": -46.6974082
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1052344479,
+  "center": {
+    "lat": -23.6695370,
+    "lon": -46.6972670
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1052351818,
+  "center": {
+    "lat": -23.6703825,
+    "lon": -46.6965200
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1053684607,
+  "center": {
+    "lat": -23.5408707,
+    "lon": -46.7138336
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1054796572,
+  "center": {
+    "lat": -23.5655175,
+    "lon": -46.5720084
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1055762378,
+  "center": {
+    "lat": -23.5181612,
+    "lon": -46.7228195
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1056600159,
+  "center": {
+    "lat": -23.6200619,
+    "lon": -46.6966090
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1056991781,
+  "center": {
+    "lat": -23.5283774,
+    "lon": -46.6897371
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1059338344,
+  "center": {
+    "lat": -23.5353274,
+    "lon": -46.6920588
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1062116191,
+  "center": {
+    "lat": -23.5351929,
+    "lon": -46.6837422
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1066798929,
+  "center": {
+    "lat": -23.5408034,
+    "lon": -46.6862167
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1073092974,
+  "center": {
+    "lat": -23.5644280,
+    "lon": -46.5823445
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1073630953,
+  "center": {
+    "lat": -23.5636922,
+    "lon": -46.5925892
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1073884767,
+  "center": {
+    "lat": -23.5656667,
+    "lon": -46.5772591
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1075524769,
+  "center": {
+    "lat": -23.5365937,
+    "lon": -46.6770374
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1091605444,
+  "center": {
+    "lat": -23.5519159,
+    "lon": -46.5931727
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1091615027,
+  "center": {
+    "lat": -23.5504491,
+    "lon": -46.5960151
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1092661574,
+  "center": {
+    "lat": -23.5327266,
+    "lon": -46.6727166
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1094556964,
+  "center": {
+    "lat": -23.5014803,
+    "lon": -46.6368377
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1095018411,
+  "center": {
+    "lat": -23.4999371,
+    "lon": -46.6379788
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1096734064,
+  "center": {
+    "lat": -23.6055004,
+    "lon": -46.6543561
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1097534145,
+  "center": {
+    "lat": -23.6075112,
+    "lon": -46.6558979
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1101185308,
+  "center": {
+    "lat": -23.6084802,
+    "lon": -46.6568630
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1102541903,
+  "center": {
+    "lat": -23.6100464,
+    "lon": -46.6596008
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1114141559,
+  "center": {
+    "lat": -23.5967011,
+    "lon": -46.6636795
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1117883880,
+  "center": {
+    "lat": -23.5998363,
+    "lon": -46.6652555
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1159399391,
+  "center": {
+    "lat": -23.5534500,
+    "lon": -46.5596295
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1161771870,
+  "center": {
+    "lat": -23.5516495,
+    "lon": -46.5443705
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1170962823,
+  "center": {
+    "lat": -23.6462265,
+    "lon": -46.6678682
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1170963130,
+  "center": {
+    "lat": -23.6459562,
+    "lon": -46.6671641
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1183699975,
+  "center": {
+    "lat": -23.5775600,
+    "lon": -46.6367815
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1183699976,
+  "center": {
+    "lat": -23.5775454,
+    "lon": -46.6369466
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1190854867,
+  "center": {
+    "lat": -23.5504252,
+    "lon": -46.5978917
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1209260006,
+  "center": {
+    "lat": -23.5788432,
+    "lon": -46.6056224
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1213965026,
+  "center": {
+    "lat": -23.6509498,
+    "lon": -46.6350013
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1214106622,
+  "center": {
+    "lat": -23.6271012,
+    "lon": -46.6443563
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1216100221,
+  "center": {
+    "lat": -23.5983178,
+    "lon": -46.6353000
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1221782199,
+  "center": {
+    "lat": -23.5893900,
+    "lon": -46.7412361
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 1240747088,
+  "center": {
+    "lat": -23.5581188,
+    "lon": -46.7092660
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1240747089,
+  "center": {
+    "lat": -23.5581963,
+    "lon": -46.7091045
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1240747090,
+  "center": {
+    "lat": -23.5582787,
+    "lon": -46.7089339
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1240747091,
+  "center": {
+    "lat": -23.5583528,
+    "lon": -46.7087800
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1240747092,
+  "center": {
+    "lat": -23.5572314,
+    "lon": -46.7059192
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1249679339,
+  "center": {
+    "lat": -23.4981295,
+    "lon": -46.7216051
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1268262106,
+  "center": {
+    "lat": -23.5182750,
+    "lon": -46.6004743
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1268326103,
+  "center": {
+    "lat": -23.6283310,
+    "lon": -46.7166070
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1268326104,
+  "center": {
+    "lat": -23.6281810,
+    "lon": -46.7163556
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1268326105,
+  "center": {
+    "lat": -23.6283475,
+    "lon": -46.7163576
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1268326106,
+  "center": {
+    "lat": -23.6283370,
+    "lon": -46.7160256
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1268326107,
+  "center": {
+    "lat": -23.6279925,
+    "lon": -46.7160284
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840422,
+  "center": {
+    "lat": -23.5802851,
+    "lon": -46.6899004
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840423,
+  "center": {
+    "lat": -23.5804721,
+    "lon": -46.6898062
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840424,
+  "center": {
+    "lat": -23.5796206,
+    "lon": -46.6886204
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840425,
+  "center": {
+    "lat": -23.5796722,
+    "lon": -46.6884484
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840426,
+  "center": {
+    "lat": -23.5793357,
+    "lon": -46.6881897
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840427,
+  "center": {
+    "lat": -23.5793886,
+    "lon": -46.6880143
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840428,
+  "center": {
+    "lat": -23.5790859,
+    "lon": -46.6878157
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840429,
+  "center": {
+    "lat": -23.5791388,
+    "lon": -46.6876448
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840430,
+  "center": {
+    "lat": -23.5785822,
+    "lon": -46.6883421
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840431,
+  "center": {
+    "lat": -23.5786161,
+    "lon": -46.6881482
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840432,
+  "center": {
+    "lat": -23.5786859,
+    "lon": -46.6878411
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840433,
+  "center": {
+    "lat": -23.5787240,
+    "lon": -46.6876563
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840434,
+  "center": {
+    "lat": -23.5783304,
+    "lon": -46.6877556
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840435,
+  "center": {
+    "lat": -23.5783706,
+    "lon": -46.6875732
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840436,
+  "center": {
+    "lat": -23.5788213,
+    "lon": -46.6874023
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840437,
+  "center": {
+    "lat": -23.5788531,
+    "lon": -46.6872245
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840438,
+  "center": {
+    "lat": -23.5781916,
+    "lon": -46.6873443
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840439,
+  "center": {
+    "lat": -23.5786140,
+    "lon": -46.6868389
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840440,
+  "center": {
+    "lat": -23.5785377,
+    "lon": -46.6866749
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840441,
+  "center": {
+    "lat": -23.5782457,
+    "lon": -46.6868481
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840442,
+  "center": {
+    "lat": -23.5783219,
+    "lon": -46.6870051
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840443,
+  "center": {
+    "lat": -23.5785865,
+    "lon": -46.6870698
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1284840444,
+  "center": {
+    "lat": -23.5789356,
+    "lon": -46.6865363
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1291310764,
+  "center": {
+    "lat": -23.4717666,
+    "lon": -46.6344009
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1297423447,
+  "center": {
+    "lat": -23.5994767,
+    "lon": -46.6844909
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1300078935,
+  "center": {
+    "lat": -23.6021672,
+    "lon": -46.7188131
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1306690345,
+  "center": {
+    "lat": -23.5990836,
+    "lon": -46.6227652
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1311417478,
+  "center": {
+    "lat": -23.5763066,
+    "lon": -46.6345558
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1317967857,
+  "center": {
+    "lat": -23.5620721,
+    "lon": -46.6727860
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1318503404,
+  "center": {
+    "lat": -23.5692343,
+    "lon": -46.7266068
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1318510039,
+  "center": {
+    "lat": -23.5214821,
+    "lon": -46.6783349
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1318524537,
+  "center": {
+    "lat": -23.5316330,
+    "lon": -46.7191184
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1318524538,
+  "center": {
+    "lat": -23.5312559,
+    "lon": -46.7188159
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1318524539,
+  "center": {
+    "lat": -23.5313193,
+    "lon": -46.7188493
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1318524540,
+  "center": {
+    "lat": -23.5313828,
+    "lon": -46.7188816
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1322307157,
+  "center": {
+    "lat": -23.5756811,
+    "lon": -46.6953808
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1322307161,
+  "center": {
+    "lat": -23.5789003,
+    "lon": -46.6929356
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1322307162,
+  "center": {
+    "lat": -23.5788287,
+    "lon": -46.6927870
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1322307163,
+  "center": {
+    "lat": -23.5787579,
+    "lon": -46.6926371
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1322307164,
+  "center": {
+    "lat": -23.5786843,
+    "lon": -46.6924842
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1322307165,
+  "center": {
+    "lat": -23.5783926,
+    "lon": -46.6926618
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1322307166,
+  "center": {
+    "lat": -23.5784663,
+    "lon": -46.6928101
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1322307167,
+  "center": {
+    "lat": -23.5785498,
+    "lon": -46.6929693
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1322307168,
+  "center": {
+    "lat": -23.5786178,
+    "lon": -46.6931176
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1323586111,
+  "center": {
+    "lat": -23.6081447,
+    "lon": -46.6960314
+  },
+  "tags": {
+    "access": "customers",
+    "building:colour": "green",
+    "building:min_level": "4",
+    "building:part": "yes",
+    "covered": "no",
+    "height": "16",
+    "layer": "2",
+    "leisure": "pitch",
+    "level": "4",
+    "lit": "yes",
+    "location": "roof",
+    "min_height": "12",
+    "roof:colour": "green",
+    "sport": "tennis",
+    "surface": "acrylic"
+  }
+},
+{
+  "type": "way",
+  "id": 1323586112,
+  "center": {
+    "lat": -23.6082988,
+    "lon": -46.6960888
+  },
+  "tags": {
+    "access": "customers",
+    "building:colour": "green",
+    "building:min_level": "4",
+    "building:part": "yes",
+    "covered": "no",
+    "height": "16",
+    "layer": "2",
+    "leisure": "pitch",
+    "level": "4",
+    "lit": "yes",
+    "location": "roof",
+    "min_height": "12",
+    "roof:colour": "green",
+    "sport": "tennis",
+    "surface": "acrylic"
+  }
+},
+{
+  "type": "way",
+  "id": 1337382393,
+  "center": {
+    "lat": -23.6479278,
+    "lon": -46.7556500
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1337382394,
+  "center": {
+    "lat": -23.6478511,
+    "lon": -46.7556487
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1345175149,
+  "center": {
+    "lat": -23.5395842,
+    "lon": -46.6588929
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1345175158,
+  "center": {
+    "lat": -23.5350446,
+    "lon": -46.6572352
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1350766400,
+  "center": {
+    "lat": -23.5643747,
+    "lon": -46.5861789
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1361924966,
+  "center": {
+    "lat": -23.6452665,
+    "lon": -46.6844458
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1361926505,
+  "center": {
+    "lat": -23.6459743,
+    "lon": -46.6837654
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1361928284,
+  "center": {
+    "lat": -23.6473013,
+    "lon": -46.6854927
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1361962347,
+  "center": {
+    "lat": -23.6456041,
+    "lon": -46.6860913
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1361963710,
+  "center": {
+    "lat": -23.6441949,
+    "lon": -46.6866229
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1361982907,
+  "center": {
+    "lat": -23.6446917,
+    "lon": -46.6876047
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1361985190,
+  "center": {
+    "lat": -23.6482879,
+    "lon": -46.6884737
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1361986571,
+  "center": {
+    "lat": -23.6435507,
+    "lon": -46.6829551
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1361986576,
+  "center": {
+    "lat": -23.6444594,
+    "lon": -46.6825691
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1361992009,
+  "center": {
+    "lat": -23.6441522,
+    "lon": -46.6881298
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1365831166,
+  "center": {
+    "lat": -23.4818737,
+    "lon": -46.6167717
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1365831168,
+  "center": {
+    "lat": -23.4819847,
+    "lon": -46.6161990
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1365831173,
+  "center": {
+    "lat": -23.4824201,
+    "lon": -46.6168097
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1366016267,
+  "center": {
+    "lat": -23.6025036,
+    "lon": -46.7049766
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1371860636,
+  "center": {
+    "lat": -23.4836205,
+    "lon": -46.5902293
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1372205603,
+  "center": {
+    "lat": -23.6117399,
+    "lon": -46.7070846
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1374827576,
+  "center": {
+    "lat": -23.5874863,
+    "lon": -46.5710895
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1377460718,
+  "center": {
+    "lat": -23.5860601,
+    "lon": -46.6045563
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1377470330,
+  "center": {
+    "lat": -23.5960476,
+    "lon": -46.6714758
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1378071898,
+  "center": {
+    "lat": -23.6117478,
+    "lon": -46.7330562
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1378071899,
+  "center": {
+    "lat": -23.6117739,
+    "lon": -46.7332009
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1378451417,
+  "center": {
+    "lat": -23.5396164,
+    "lon": -46.5117748
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1378769347,
+  "center": {
+    "lat": -23.4886533,
+    "lon": -46.6291430
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1378769352,
+  "center": {
+    "lat": -23.4885091,
+    "lon": -46.6310730
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1378935522,
+  "center": {
+    "lat": -23.4886043,
+    "lon": -46.6279482
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1379000915,
+  "center": {
+    "lat": -23.4873091,
+    "lon": -46.6315774
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1379000920,
+  "center": {
+    "lat": -23.4875252,
+    "lon": -46.6316440
+  },
+  "tags": {
+    "height": "3,1",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1379000921,
+  "center": {
+    "lat": -23.4877344,
+    "lon": -46.6299437
+  },
+  "tags": {
+    "height": "3.2",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1379000923,
+  "center": {
+    "lat": -23.4877032,
+    "lon": -46.6287167
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1379000927,
+  "center": {
+    "lat": -23.4881176,
+    "lon": -46.6278225
+  },
+  "tags": {
+    "height": "3,1",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1379000940,
+  "center": {
+    "lat": -23.4875545,
+    "lon": -46.6306246
+  },
+  "tags": {
+    "height": "3,1",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1379000949,
+  "center": {
+    "lat": -23.4869049,
+    "lon": -46.6312889
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1380454444,
+  "center": {
+    "lat": -23.5731168,
+    "lon": -46.7484224
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1380804578,
+  "center": {
+    "lat": -23.6000670,
+    "lon": -46.6110478
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1385866663,
+  "center": {
+    "lat": -23.6020151,
+    "lon": -46.6383781
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1387426099,
+  "center": {
+    "lat": -23.4832715,
+    "lon": -46.6157104
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1388068866,
+  "center": {
+    "lat": -23.5846924,
+    "lon": -46.7159008
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1388068867,
+  "center": {
+    "lat": -23.5848383,
+    "lon": -46.7158311
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1388068868,
+  "center": {
+    "lat": -23.5849730,
+    "lon": -46.7157667
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1388115317,
+  "center": {
+    "lat": -23.5329323,
+    "lon": -46.5926776
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1388115318,
+  "center": {
+    "lat": -23.5325678,
+    "lon": -46.5926679
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1388115319,
+  "center": {
+    "lat": -23.5322030,
+    "lon": -46.5926642
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1388115320,
+  "center": {
+    "lat": -23.5318388,
+    "lon": -46.5926627
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1388119705,
+  "center": {
+    "lat": -23.5332727,
+    "lon": -46.5918833
+  },
+  "tags": {
+    "height": "6.239",
+    "leisure": "pitch",
+    "source": "pmsp",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1388866007,
+  "center": {
+    "lat": -23.6194764,
+    "lon": -46.7370903
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1391495413,
+  "center": {
+    "lat": -23.4303942,
+    "lon": -46.7713528
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1392372300,
+  "center": {
+    "lat": -23.5785820,
+    "lon": -46.7040643
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1392438072,
+  "center": {
+    "lat": -23.6319876,
+    "lon": -46.7054964
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1392878294,
+  "center": {
+    "lat": -23.5450179,
+    "lon": -46.5848281
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1395674915,
+  "center": {
+    "lat": -23.6732744,
+    "lon": -46.7350313
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1412760732,
+  "center": {
+    "lat": -23.6219733,
+    "lon": -46.6768658
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1413079351,
+  "center": {
+    "lat": -23.4023556,
+    "lon": -46.7232310
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1413079352,
+  "center": {
+    "lat": -23.4023854,
+    "lon": -46.7233952
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1413079359,
+  "center": {
+    "lat": -23.4365564,
+    "lon": -46.7211333
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1413079661,
+  "center": {
+    "lat": -23.6710146,
+    "lon": -46.7014950
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1413130487,
+  "center": {
+    "lat": -23.5735091,
+    "lon": -46.6387936
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1413147455,
+  "center": {
+    "lat": -23.4260906,
+    "lon": -46.5899218
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1413147456,
+  "center": {
+    "lat": -23.4260621,
+    "lon": -46.5897365
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1413147457,
+  "center": {
+    "lat": -23.4257814,
+    "lon": -46.5891796
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1413159514,
+  "center": {
+    "lat": -23.5889906,
+    "lon": -46.6858274
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1414082485,
+  "center": {
+    "lat": -23.5731183,
+    "lon": -46.6283926
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1415075080,
+  "center": {
+    "lat": -23.5778653,
+    "lon": -46.6365601
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1415075081,
+  "center": {
+    "lat": -23.5781724,
+    "lon": -46.6366353
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1415075082,
+  "center": {
+    "lat": -23.5784800,
+    "lon": -46.6367166
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1416618039,
+  "center": {
+    "lat": -23.5213522,
+    "lon": -46.6782436
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1416618040,
+  "center": {
+    "lat": -23.5209667,
+    "lon": -46.6779697
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1416618041,
+  "center": {
+    "lat": -23.5210906,
+    "lon": -46.6780587
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1416618042,
+  "center": {
+    "lat": -23.5212221,
+    "lon": -46.6781537
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1416618043,
+  "center": {
+    "lat": -23.5221356,
+    "lon": -46.6762133
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1416618044,
+  "center": {
+    "lat": -23.5220890,
+    "lon": -46.6760615
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1416618045,
+  "center": {
+    "lat": -23.5220381,
+    "lon": -46.6759081
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1416618046,
+  "center": {
+    "lat": -23.5216839,
+    "lon": -46.6760245
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1420789283,
+  "center": {
+    "lat": -23.6643860,
+    "lon": -46.7302720
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1423671090,
+  "center": {
+    "lat": -23.6392637,
+    "lon": -46.6763288
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "beachvolleyball;beachtennis;beach_tennis",
+    "surface": "sand"
+  }
+},
+{
+  "type": "way",
+  "id": 1423671092,
+  "center": {
+    "lat": -23.6344302,
+    "lon": -46.6786783
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "beachvolleyball;beachtennis;beach_tennis",
+    "surface": "sand"
+  }
+},
+{
+  "type": "way",
+  "id": 1423898559,
+  "center": {
+    "lat": -23.5752325,
+    "lon": -46.7123520
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "ground"
+  }
+},
+{
+  "type": "way",
+  "id": 1423898560,
+  "center": {
+    "lat": -23.5753530,
+    "lon": -46.7124312
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "ground"
+  }
+},
+{
+  "type": "way",
+  "id": 1425706395,
+  "center": {
+    "lat": -23.6234936,
+    "lon": -46.7278359
+  },
+  "tags": {
+    "barrier": "fence",
+    "covered": "no",
+    "leisure": "pitch",
+    "lit": "yes",
+    "location": "outdoor",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1426518133,
+  "center": {
+    "lat": -23.6066125,
+    "lon": -46.7062688
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1427044646,
+  "center": {
+    "lat": -23.4629658,
+    "lon": -46.7356488
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1427044647,
+  "center": {
+    "lat": -23.4629172,
+    "lon": -46.7354818
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1427044648,
+  "center": {
+    "lat": -23.4628680,
+    "lon": -46.7353175
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1427044649,
+  "center": {
+    "lat": -23.4633041,
+    "lon": -46.7355280
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1427044650,
+  "center": {
+    "lat": -23.4632554,
+    "lon": -46.7353557
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1427044651,
+  "center": {
+    "lat": -23.4632081,
+    "lon": -46.7352029
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1427044652,
+  "center": {
+    "lat": -23.4636768,
+    "lon": -46.7354027
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1427044653,
+  "center": {
+    "lat": -23.4636239,
+    "lon": -46.7352250
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1427044654,
+  "center": {
+    "lat": -23.4635753,
+    "lon": -46.7350754
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1427044655,
+  "center": {
+    "lat": -23.4632087,
+    "lon": -46.7350212
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1427046399,
+  "center": {
+    "lat": -23.4634010,
+    "lon": -46.7347476
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1427158862,
+  "center": {
+    "lat": -23.6291043,
+    "lon": -46.6507091
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1427258109,
+  "center": {
+    "lat": -23.4573822,
+    "lon": -46.6262013
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1427258110,
+  "center": {
+    "lat": -23.4573388,
+    "lon": -46.6260283
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1428876356,
+  "center": {
+    "lat": -23.6525376,
+    "lon": -46.7191899
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1430364543,
+  "center": {
+    "lat": -23.5276707,
+    "lon": -46.6732740
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1430364544,
+  "center": {
+    "lat": -23.5279041,
+    "lon": -46.6729863
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "acrylic"
+  }
+},
+{
+  "type": "way",
+  "id": 1435081753,
+  "center": {
+    "lat": -23.5848389,
+    "lon": -46.7158656
+  },
+  "tags": {
+    "leisure": "fitness_centre",
+    "name": "Morumbi Tennis",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1435089845,
+  "center": {
+    "lat": -23.5862792,
+    "lon": -46.7150752
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1435089846,
+  "center": {
+    "lat": -23.5862886,
+    "lon": -46.7152575
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1435089847,
+  "center": {
+    "lat": -23.5862952,
+    "lon": -46.7154282
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1435089848,
+  "center": {
+    "lat": -23.5867286,
+    "lon": -46.7150128
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1435089849,
+  "center": {
+    "lat": -23.5867754,
+    "lon": -46.7151815
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1435089850,
+  "center": {
+    "lat": -23.5868182,
+    "lon": -46.7153552
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1435089851,
+  "center": {
+    "lat": -23.5865646,
+    "lon": -46.7151516
+  },
+  "tags": {
+    "leisure": "fitness_centre",
+    "name": "Mesqtennis",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1435547203,
+  "center": {
+    "lat": -23.6986739,
+    "lon": -46.7095812
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1437148938,
+  "center": {
+    "lat": -23.6364223,
+    "lon": -46.6679447
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1443801247,
+  "center": {
+    "lat": -23.4874255,
+    "lon": -46.6323376
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1443801250,
+  "center": {
+    "lat": -23.4875938,
+    "lon": -46.6323618
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1447154173,
+  "center": {
+    "lat": -23.5585948,
+    "lon": -46.6546361
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1448055590,
+  "center": {
+    "lat": -23.5831848,
+    "lon": -46.5870518
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1448055591,
+  "center": {
+    "lat": -23.5834924,
+    "lon": -46.5870473
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1448055592,
+  "center": {
+    "lat": -23.5834609,
+    "lon": -46.5867782
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1448055593,
+  "center": {
+    "lat": -23.5836160,
+    "lon": -46.5867797
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1448055594,
+  "center": {
+    "lat": -23.5837912,
+    "lon": -46.5868433
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1452382827,
+  "center": {
+    "lat": -23.6370568,
+    "lon": -46.6309132
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1454557184,
+  "center": {
+    "lat": -23.6220811,
+    "lon": -46.7314602
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1454557185,
+  "center": {
+    "lat": -23.6220215,
+    "lon": -46.7318814
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1454559288,
+  "center": {
+    "lat": -23.6208472,
+    "lon": -46.7332641
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "soccer;tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1454559290,
+  "center": {
+    "lat": -23.6191366,
+    "lon": -46.7323209
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "soccer;tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1454559295,
+  "center": {
+    "lat": -23.6195654,
+    "lon": -46.7328213
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "soccer;tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1454625099,
+  "center": {
+    "lat": -23.6178874,
+    "lon": -46.7313803
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "soccer;tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1454682466,
+  "center": {
+    "lat": -23.6150888,
+    "lon": -46.7306739
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1454878173,
+  "center": {
+    "lat": -23.6224392,
+    "lon": -46.7300618
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "soccer;tennis;basketball",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1457520981,
+  "center": {
+    "lat": -23.5350247,
+    "lon": -46.4767219
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1457520983,
+  "center": {
+    "lat": -23.5354711,
+    "lon": -46.4768655
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1457561062,
+  "center": {
+    "lat": -23.6280501,
+    "lon": -46.6721957
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1457561063,
+  "center": {
+    "lat": -23.6276204,
+    "lon": -46.6722533
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1457561064,
+  "center": {
+    "lat": -23.6273273,
+    "lon": -46.6715010
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1457901597,
+  "center": {
+    "lat": -23.5387366,
+    "lon": -46.6805821
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1461298457,
+  "center": {
+    "lat": -23.5175830,
+    "lon": -46.6753535
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1461298458,
+  "center": {
+    "lat": -23.5174884,
+    "lon": -46.6752283
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1463498086,
+  "center": {
+    "lat": -23.5792645,
+    "lon": -46.6536766
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1463565143,
+  "center": {
+    "lat": -23.5807970,
+    "lon": -46.6518480
+  },
+  "tags": {
+    "building": "yes",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1463679418,
+  "center": {
+    "lat": -23.5554484,
+    "lon": -46.7138052
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis;futsal"
+  }
+},
+{
+  "type": "way",
+  "id": 1463679893,
+  "center": {
+    "lat": -23.5543802,
+    "lon": -46.7134067
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "basketball;futsal;tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1463774451,
+  "center": {
+    "lat": -23.5498180,
+    "lon": -46.7125051
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "tartan"
+  }
+},
+{
+  "type": "way",
+  "id": 1463788357,
+  "center": {
+    "lat": -23.5468614,
+    "lon": -46.7130171
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1463788358,
+  "center": {
+    "lat": -23.5469877,
+    "lon": -46.7129214
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1463793449,
+  "center": {
+    "lat": -23.5449538,
+    "lon": -46.7182276
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1463793450,
+  "center": {
+    "lat": -23.5451018,
+    "lon": -46.7183160
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1463794988,
+  "center": {
+    "lat": -23.5418076,
+    "lon": -46.7176669
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1463812431,
+  "center": {
+    "lat": -23.5224509,
+    "lon": -46.7328780
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "basketball;futsal;tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1463843624,
+  "center": {
+    "lat": -23.5786505,
+    "lon": -46.6471446
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1463896125,
+  "center": {
+    "lat": -23.5930406,
+    "lon": -46.6489483
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1463896126,
+  "center": {
+    "lat": -23.5930945,
+    "lon": -46.6488236
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1464467915,
+  "center": {
+    "lat": -23.5734377,
+    "lon": -46.6788928
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1464472772,
+  "center": {
+    "lat": -23.5682037,
+    "lon": -46.6764648
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1464576501,
+  "center": {
+    "lat": -23.5668119,
+    "lon": -46.6759483
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1465220921,
+  "center": {
+    "lat": -23.5974999,
+    "lon": -46.6645300
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "tartan"
+  }
+},
+{
+  "type": "way",
+  "id": 1465223047,
+  "center": {
+    "lat": -23.5983392,
+    "lon": -46.6601533
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1465223048,
+  "center": {
+    "lat": -23.5979750,
+    "lon": -46.6602041
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1465223049,
+  "center": {
+    "lat": -23.5980926,
+    "lon": -46.6602706
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1465454195,
+  "center": {
+    "lat": -23.6037242,
+    "lon": -46.6541386
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "tartan"
+  }
+},
+{
+  "type": "way",
+  "id": 1465454196,
+  "center": {
+    "lat": -23.6036709,
+    "lon": -46.6539896
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "tartan"
+  }
+},
+{
+  "type": "way",
+  "id": 1465454197,
+  "center": {
+    "lat": -23.6036175,
+    "lon": -46.6538408
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "tartan"
+  }
+},
+{
+  "type": "way",
+  "id": 1466236881,
+  "center": {
+    "lat": -23.5820786,
+    "lon": -46.6315856
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1466827470,
+  "center": {
+    "lat": -23.5266447,
+    "lon": -46.6798044
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1466827472,
+  "center": {
+    "lat": -23.5273425,
+    "lon": -46.6799409
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1468630100,
+  "center": {
+    "lat": -23.5668283,
+    "lon": -46.6281361
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1468890065,
+  "center": {
+    "lat": -23.6258593,
+    "lon": -46.7295220
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1468921665,
+  "center": {
+    "lat": -23.6217429,
+    "lon": -46.7330854
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1469332785,
+  "center": {
+    "lat": -23.6280236,
+    "lon": -46.7284181
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1469332793,
+  "center": {
+    "lat": -23.6271970,
+    "lon": -46.7289374
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1469343136,
+  "center": {
+    "lat": -23.6211655,
+    "lon": -46.7346886
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1469343137,
+  "center": {
+    "lat": -23.6210444,
+    "lon": -46.7347407
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1469343138,
+  "center": {
+    "lat": -23.6212876,
+    "lon": -46.7346373
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1473356548,
+  "center": {
+    "lat": -23.5724881,
+    "lon": -46.5963859
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1474906409,
+  "center": {
+    "lat": -23.6389281,
+    "lon": -46.6687649
+  },
+  "tags": {
+    "access": "customers",
+    "addr:city": "São Paulo",
+    "addr:housenumber": "70",
+    "addr:postcode": "04635-050",
+    "addr:street": "Rua Itagyba Santiago",
+    "addr:suburb": "Vila Alexandria",
+    "amenity": "fast_food",
+    "covered": "no",
+    "cuisine": "barbecue",
+    "drink:beer": "served",
+    "drink:cocktail": "served",
+    "drink:distilled": "served",
+    "drink:juice": "served",
+    "drink:soft_drink": "served",
+    "drink:sports_drink": "served",
+    "drink:water": "yes",
+    "drive_through": "no",
+    "events_venue": "yes",
+    "leisure": "pitch",
+    "name": "Pier3 Beach Sports",
+    "sport": "tennis;beachtennis",
+    "surface": "sand"
+  }
+},
+{
+  "type": "way",
+  "id": 1483888022,
+  "center": {
+    "lat": -23.6619962,
+    "lon": -46.6773739
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1493547594,
+  "center": {
+    "lat": -23.5495743,
+    "lon": -46.5709766
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1497348052,
+  "center": {
+    "lat": -23.5602026,
+    "lon": -46.7465514
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis;multi",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1497348632,
+  "center": {
+    "lat": -23.5604497,
+    "lon": -46.7117531
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1497348633,
+  "center": {
+    "lat": -23.5603726,
+    "lon": -46.7115235
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1497361757,
+  "center": {
+    "lat": -23.5746931,
+    "lon": -46.7471473
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1497361758,
+  "center": {
+    "lat": -23.5745823,
+    "lon": -46.7470189
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1497361759,
+  "center": {
+    "lat": -23.5745845,
+    "lon": -46.7472710
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1498072883,
+  "center": {
+    "lat": -23.5879274,
+    "lon": -46.7444501
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1498073049,
+  "center": {
+    "lat": -23.5885185,
+    "lon": -46.7413355
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "dirt"
+  }
+},
+{
+  "type": "way",
+  "id": 1498078164,
+  "center": {
+    "lat": -23.5336902,
+    "lon": -46.7161957
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1498078527,
+  "center": {
+    "lat": -23.5496726,
+    "lon": -46.7198244
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1498078678,
+  "center": {
+    "lat": -23.5498884,
+    "lon": -46.7180874
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1500973813,
+  "center": {
+    "lat": -23.6108251,
+    "lon": -46.7268562
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1500973814,
+  "center": {
+    "lat": -23.6108496,
+    "lon": -46.7266519
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1500973815,
+  "center": {
+    "lat": -23.6108726,
+    "lon": -46.7264505
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1500973816,
+  "center": {
+    "lat": -23.6108223,
+    "lon": -46.7261476
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1527238013,
+  "center": {
+    "lat": -23.6549902,
+    "lon": -46.6986768
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1527238016,
+  "center": {
+    "lat": -23.6549126,
+    "lon": -46.6985431
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1527238017,
+  "center": {
+    "lat": -23.6548367,
+    "lon": -46.6984117
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1527238018,
+  "center": {
+    "lat": -23.6551029,
+    "lon": -46.6982565
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis;soccer",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1533631467,
+  "center": {
+    "lat": -23.6187485,
+    "lon": -46.6802234
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1568851086,
+  "center": {
+    "lat": -23.5844326,
+    "lon": -46.6438003
+  },
+  "tags": {
+    "leisure": "pitch",
+    "sport": "tennis"
+  }
+},
+{
+  "type": "way",
+  "id": 1571453619,
+  "center": {
+    "lat": -23.5792294,
+    "lon": -46.6551466
+  },
+  "tags": {
+    "access": "permissive",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1571453620,
+  "center": {
+    "lat": -23.5792893,
+    "lon": -46.6549890
+  },
+  "tags": {
+    "access": "permissive",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1571453621,
+  "center": {
+    "lat": -23.5791112,
+    "lon": -46.6552985
+  },
+  "tags": {
+    "access": "permissive",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1571453622,
+  "center": {
+    "lat": -23.5790704,
+    "lon": -46.6554220
+  },
+  "tags": {
+    "access": "permissive",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1571640099,
+  "center": {
+    "lat": -23.6107731,
+    "lon": -46.6524565
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 1571640100,
+  "center": {
+    "lat": -23.6107398,
+    "lon": -46.6526277
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 1571640101,
+  "center": {
+    "lat": -23.6107073,
+    "lon": -46.6528045
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 1571640102,
+  "center": {
+    "lat": -23.6105895,
+    "lon": -46.6519782
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 1571640103,
+  "center": {
+    "lat": -23.6105651,
+    "lon": -46.6521618
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 1571640105,
+  "center": {
+    "lat": -23.6100343,
+    "lon": -46.6521661
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 1571640106,
+  "center": {
+    "lat": -23.6100086,
+    "lon": -46.6523399
+  },
+  "tags": {
+    "leisure": "pitch",
+    "lit": "yes",
+    "sport": "tennis",
+    "surface": "saibro"
+  }
+},
+{
+  "type": "way",
+  "id": 1577464145,
+  "center": {
+    "lat": -23.5228828,
+    "lon": -46.5544458
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1577464146,
+  "center": {
+    "lat": -23.5228162,
+    "lon": -46.5545834
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1577464147,
+  "center": {
+    "lat": -23.5231748,
+    "lon": -46.5546985
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1577464148,
+  "center": {
+    "lat": -23.5234685,
+    "lon": -46.5548419
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1577464149,
+  "center": {
+    "lat": -23.5234812,
+    "lon": -46.5553042
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1577464150,
+  "center": {
+    "lat": -23.5231863,
+    "lon": -46.5551433
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1577464151,
+  "center": {
+    "lat": -23.5228487,
+    "lon": -46.5550164
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1577464152,
+  "center": {
+    "lat": -23.5225421,
+    "lon": -46.5548267
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+},
+{
+  "type": "way",
+  "id": 1577464153,
+  "center": {
+    "lat": -23.5222567,
+    "lon": -46.5546857
+  },
+  "tags": {
+    "access": "private",
+    "leisure": "pitch",
+    "sport": "tennis",
+    "surface": "clay"
+  }
+}
+
+  ]
+}

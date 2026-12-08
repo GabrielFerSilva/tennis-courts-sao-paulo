@@ -1,0 +1,25 @@
+[08 00:15:51] start rj_sp-state_seed0
+[08 00:15:51] start rj_sp-state_seed1
+[08 00:15:51] start rj_sp-state_seed2
+[08 00:28:42] end rj_sp-state_seed0 (exit 0)
+[08 00:28:42] start rj_only_seed0
+[08 00:28:50] end rj_only_seed0 (exit 0)
+[08 00:28:50] start rj_only_seed1
+[08 00:28:57] end rj_only_seed1 (exit 0)
+[08 00:28:57] start rj_only_seed2
+[08 00:29:05] end rj_only_seed2 (exit 0)
+[08 01:34:44] end rj_sp-state_seed2 (exit 0)
+[08 01:38:36] end rj_sp-state_seed1 (exit 0)
+[08 01:38:36] queue finished
+[08 01:39:06] seeds 1 and 2 finished, requeueing the rest 2 at a time
+rj_sp-state_seed1 already done
+[08 01:39:06] start rj_sp-state_seed0
+rj_sp-state_seed2 already done
+[08 01:39:06] start rj_only_seed0
+[08 03:10:17] end rj_sp-state_seed0 (exit 0)
+[08 03:10:17] start rj_only_seed1
+[08 03:26:49] end rj_only_seed0 (exit 0)
+[08 03:26:49] start rj_only_seed2
+[08 04:24:07] end rj_only_seed1 (exit 0)
+[08 04:32:08] end rj_only_seed2 (exit 0)
+[08 04:32:08] queue finished

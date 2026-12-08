@@ -26,6 +26,12 @@ Uso (a partir da raiz do repositório):
 --cidade é sp por padrão. O download é retomável: tiles já baixados são pulados.
 Para parar com calma, crie o arquivo STOP na pasta de saída (ou mande
 SIGINT/SIGTERM); rodar de novo retoma.
+
+Other cities of the SP state orthophoto (SP_STATE: vinhedo, valinhos, rio_preto, sorocaba,
+jundiai, campinas, barueri, santana_parnaiba, cotia) download the same way, into
+data/<key>_ortofotos_2023_2024. Their OSM tennis courts, in the format of
+data/sp_tennis_courts.json, come from:
+  python3 -I scripts/download_ortofotos.py courts --cidade campinas   # data/campinas_tennis_courts.json
 """
 import argparse
 import csv
@@ -39,6 +45,7 @@ import signal
 import ssl
 import threading
 import time
+import urllib.parse
 import urllib.request
 from collections import deque
 from datetime import datetime
@@ -73,6 +80,25 @@ CITIES = {
         "workers": 4,
     },
 }
+
+# Other municipalities covered by the same SP state orthophoto (the same WMS layer as "sp"). A
+# model trained on them learns the imagery of the city of São Paulo without seeing the city.
+SP_STATE = {  # key: (name, IBGE code, center (lat, lon), used only to download the center first)
+    "vinhedo": ("Vinhedo", "3556701", (-23.0302, -46.9833)),
+    "valinhos": ("Valinhos", "3556206", (-22.9698, -46.9974)),
+    "rio_preto": ("São José do Rio Preto", "3549805", (-20.8113, -49.3758)),
+    "sorocaba": ("Sorocaba", "3552205", (-23.5015, -47.4526)),
+    "jundiai": ("Jundiaí", "3525904", (-23.1857, -46.8978)),
+    "campinas": ("Campinas", "3509502", (-22.9056, -47.0608)),
+    "barueri": ("Barueri", "3505708", (-23.5057, -46.8790)),
+    "santana_parnaiba": ("Santana de Parnaíba", "3547304", (-23.4439, -46.9178)),
+    "cotia": ("Cotia", "3513009", (-23.6022, -46.9192)),
+}
+for _key, (_name, _ibge, _center) in SP_STATE.items():
+    CITIES[_key] = {**CITIES["sp"], "nome": _name, "ibge": _ibge, "centro": _center,
+                    "out": REPO / "data" / f"{_key}_ortofotos_2023_2024",
+                    "vrt": f"mosaico_{_key}_2023_2024.vrt"}
+OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 
 IBGE_URL = ("https://servicodados.ibge.gov.br/api/v3/malhas/municipios/{codigo}"
             "?formato=application/vnd.geo%2Bjson&qualidade=maxima")
@@ -519,6 +545,41 @@ def build_outputs(city):
     log(f"índice e mosaico atualizados: {len(tiles)} tiles, {city['vrt']} ({width} x {height} px)")
 
 
+def cmd_courts(city, key):
+    """Writes data/<key>_tennis_courts.json: the OSM features whose sport tag contains "tennis",
+    with their centers, in the format of data/sp_tennis_courts.json. The query covers the
+    bounding box of the planned tiles, not just the municipality, so that a court just across
+    the border still labels the border tile that contains it."""
+    dest = REPO / "data" / f"{key}_tennis_courts.json"
+    if dest.exists():
+        log(f"{dest.name} already exists; delete it to download it again")
+        return
+    tiles = load_plan(city, key)
+    e0, n0 = min(e for e, _ in tiles), min(n for _, n in tiles)
+    e1, n1 = max(e for e, _ in tiles) + TILE_M, max(n for _, n in tiles) + TILE_M
+    corners = [utm_to_latlon(e, n) for e in (e0, e1) for n in (n0, n1)]
+    pad = 0.005  # degrees, about 500 m of margin
+    bbox = (min(c[0] for c in corners) - pad, min(c[1] for c in corners) - pad,
+            max(c[0] for c in corners) + pad, max(c[1] for c in corners) + pad)
+    query = '[out:json][timeout:300];nwr["sport"~"tennis"](%.6f,%.6f,%.6f,%.6f);out center;' % bbox
+    body = urllib.parse.urlencode({"data": query}).encode()
+    for attempt, delay in enumerate((60, 180, 0), 1):
+        try:
+            req = urllib.request.Request(OVERPASS_URL, data=body, headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=400, context=_SSL_CTX) as resp:
+                data = resp.read()
+            elements = json.loads(data)["elements"]  # validates before writing
+            break
+        except Exception as exc:  # noqa: BLE001 - the public Overpass server is often busy
+            log(f"Overpass attempt {attempt} failed: {str(exc)[:200]}")
+            if not delay:
+                raise
+            time.sleep(delay)
+    dest.write_bytes(data)
+    n_tennis = sum(el.get("tags", {}).get("sport") == "tennis" for el in elements)
+    log(f"{dest.name}: {len(elements)} OSM features, {n_tennis} of them with sport=tennis")
+
+
 def cmd_plan(city, key):
     tiles = plan_tiles(city, key)
     km2 = len(tiles) * TILE_M * TILE_M / 1e6
@@ -528,8 +589,8 @@ def cmd_plan(city, key):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=["plan", "download", "index"])
-    ap.add_argument("--cidade", choices=sorted(CITIES), default="sp", help="sp (padrão) ou rj")
+    ap.add_argument("command", choices=["plan", "download", "index", "courts"])
+    ap.add_argument("--cidade", choices=sorted(CITIES), default="sp", help="city key (default: sp)")
     ap.add_argument("--out", type=Path, help="pasta de saída (padrão: data/<pasta da cidade>)")
     ap.add_argument("--workers", type=int, default=0,
                     help="conexões simultâneas (padrão: 8 em SP, 4 no Rio)")
@@ -547,6 +608,8 @@ def main():
         cmd_plan(city, args.cidade)
     elif args.command == "download":
         cmd_download(args, city, args.cidade)
+    elif args.command == "courts":
+        cmd_courts(city, args.cidade)
     else:
         build_outputs(city)
 
