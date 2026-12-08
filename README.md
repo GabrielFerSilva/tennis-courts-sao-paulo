@@ -60,10 +60,10 @@ flowchart TD
 
 ### Setup
 
-Python 3.13:
+Python 3.13, the version the pins in `requirements.txt` were tested with:
 
 ```bash
-python3 -m venv .env
+python3.13 -m venv .env
 .env/bin/pip install -r requirements.txt
 ```
 
@@ -106,6 +106,28 @@ The imagery is not in git (13 GB). What defines it is: the tile lists and indexe
 source notes and OSM court files under [`data/`](data/). It is downloaded with step 1, or copied
 from the training machine with `scripts/fetch_imagery.sh sp rj`. The review page and
 `predict.py --city` without `--around` need the São Paulo tiles on disk.
+
+### Tests
+
+```bash
+.env/bin/python -m pytest   # 47 tests, under a minute on a laptop CPU; no imagery, GPU or network
+```
+
+They check what the result rests on:
+
+- **The count.** The committed review answers give 1,420 (1,341-1,507), with the 21 + 7 marks
+  left out by the rules. The review plan is rebuilt byte for byte from the final models' scores.
+  On a small made-up plan, both estimators average to the true count over every possible sample,
+  and the rules on the marks behave as described.
+- **São Paulo is never trained on.** The split of the final models, rebuilt from the tile
+  indexes, is the one in their `predictions.csv`, with no training tile within 2,048 m of São
+  Paulo or Rio Preto. The buffer and the tiles shared by two cities are also checked on a
+  made-up grid.
+- **Labels and coordinates.** UTM conversion matches PROJ to 1 mm, the tile plan is rebuilt from
+  the city limit, and training and review use the same rule for OSM courts.
+- **Models.** The three published checkpoints load and reproduce their saved predictions on two
+  demo tiles (skipped when those tiles are not on disk). Metrics and loss are checked against
+  values worked out by hand.
 
 ## Demo Guide
 
@@ -193,8 +215,10 @@ All 3,076 tiles were reviewed, in about three hours.
   nothing is there, as on the first tile
 - tiles with no court, among them a multi-sport court that is not counted, saved with Enter
 - the page's running estimate and per-stratum progress. It reads about 1,570 there, with 2,365
-  tiles reviewed; the final one, with every tile and the two rules below, is 1,420 Two fixed rules were applied to the 1,279
-marks before counting ([`review/marks_left_out.csv`](review/marks_left_out.csv)); the answers in
+  tiles reviewed; the final one, with every tile and the two rules below, is 1,420.
+
+Two fixed rules were applied to the 1,279 marks before counting
+([`review/marks_left_out.csv`](review/marks_left_out.csv)); the answers in
 `review/annotations.jsonl` stay as they were given:
 
 - **Same court twice (21 marks).** A court on the edge of two tiles was sometimes clicked in both.
@@ -264,6 +288,7 @@ Of the 648 OSM courts, 75 (12 %) were not confirmed: roofed, demolished or mispl
 | [`report.pdf`](report.pdf) | the project report: data, splits, models, the count and its limits. LaTeX source and figure script in [`docs/report/`](docs/report/) |
 | [`experiments/`](experiments/) | config, metrics, per-epoch history and log of every run; predictions; final checkpoints |
 | [`experiments/pipeline_demo/`](experiments/pipeline_demo/) | log and scored tiles of an end-to-end run |
+| [`tests/`](tests/) | automated tests of the count, the split, the labels and the models (`.env/bin/python -m pytest`) |
 | [`docs/figures/`](docs/figures/) | figures and the numbers behind them (CSV) |
 | [`docs/review_demo.mp4`](docs/review_demo.mp4) | 80 s screen recording of the review (720p copy) |
 | [`review/`](review/) | the plan, every answer of the review (appended, with time), the estimate (`estimate.json`), the courts as points (`courts.geojson`), the marks left out by the rules and the superseded first plan |

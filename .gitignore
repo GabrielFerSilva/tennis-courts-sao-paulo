@@ -16,7 +16,7 @@ experiments/rio_to_sp/*/best.pt
 runs/
 review_package*
 review/serve.log
-scripts/__pycache__
+__pycache__/
 scripts/not_teste.ipynb
 roteiro_quadras_de_tenis.ipynb
 .DS_Store
