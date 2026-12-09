@@ -102,9 +102,9 @@ $P scripts/review_courts.py estimate --dir <folder>   # writes estimate.json and
 
 Without `--dir`, the review commands use [`review/`](review/), the plan and answers behind the result.
 
-The imagery is not in git (13 GB). What defines it is: the tile lists and indexes, city limits,
-source notes and OSM court files under [`data/`](data/). It is downloaded with step 1, or copied
-from the training machine with `scripts/fetch_imagery.sh sp rj`. The review page and
+The imagery is not included (13 GB), except the 9 tiles of the demo. What defines it is: the tile
+lists and indexes, city limits, source notes and OSM court files under [`data/`](data/). It is
+downloaded with step 1, or copied from the training machine with `scripts/fetch_imagery.sh sp rj`. The review page and
 `predict.py --city` without `--around` need the São Paulo tiles on disk.
 
 ### Tests
@@ -135,7 +135,7 @@ Run `scripts/run_pipeline.sh`. It needs no GPU and changes no tracked file.
 
 | Step | What to look at |
 |---|---|
-| 1. Downloads the tiles around a point in Pinheiros and scores them with the 3 final models | the printed table and `predict/sheet.jpg`: the sports club comes first |
+| 1. Scores the 9 tiles around a point in Pinheiros with the 3 final models. The tiles are included, so this works offline; for another point the tiles are downloaded | the printed table and `predict/sheet.jpg`: the sports club comes first |
 | 2. Rebuilds the review plan from the models' scores of all 24,071 tiles | `cmp` shows it is byte for byte the plan that was reviewed |
 | 3. Estimates the number of courts from the review answers, on a copy | per-stratum table, estimate and intervals |
 | 4. Redraws the figures | `figures/*.png` |
@@ -291,7 +291,8 @@ Of the 648 OSM courts, 75 (12 %) were not confirmed: roofed, demolished or mispl
 | [`tests/`](tests/) | automated tests of the count, the split, the labels and the models (`.env/bin/python -m pytest`) |
 | [`docs/figures/`](docs/figures/) | figures and the numbers behind them (CSV) |
 | [`docs/review_demo.mp4`](docs/review_demo.mp4) | 80 s screen recording of the review (720p copy) |
-| [`review/`](review/) | the plan, every answer of the review (appended, with time), the estimate (`estimate.json`), the courts as points (`courts.geojson`), the marks left out by the rules and the superseded first plan |
+| [`docs/review_tennis_courts_program.mov`](docs/review_tennis_courts_program.mov) | the same recording at its original resolution (2880 x 1680, 500 MB) |
+| [`review/`](review/) | the plan, every answer of the review (appended, with time), the estimate (`estimate.json`), the courts as points (`courts.geojson`) and the marks left out by the rules |
 
 Imagery: IGC / SEMIL, Government of São Paulo State (DataGEO / IDE-SP), and Instituto Pereira
 Passos, Rio de Janeiro. Court locations: © OpenStreetMap contributors.
